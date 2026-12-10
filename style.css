@@ -19,3 +19,11 @@ html[data-theme="dark"]{--bg:#101622;--surface:#171f2e;--soft:#141d2b;--ink:#eef
 @media(max-width:550px){.lattice-legend{font-size:13px}.budget-control label,.lattice-panel .segmented button,.chart-row{font-size:14px}}
 /* One anchor offset avoids stacking header spacing on mobile navigation. */
 html{scroll-padding-top:84px}.section{scroll-margin-top:0}
+
+/* Hardware setup and task-level evaluation remain separate from simulation. */
+.robot-setup{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:30px;margin:0 0 35px;padding:25px 0;border-block:1px solid var(--line)}
+.robot-setup dt{font-size:14px;color:var(--muted);margin-bottom:7px}.robot-setup dd{margin:0;font-size:16px;font-weight:600;line-height:1.65}
+.robot-results{display:grid;grid-template-columns:.85fr 1.15fr;gap:50px;align-items:start;border-top:1px solid var(--line);padding-top:40px;margin-top:38px}
+.robot-results h3{font-size:30px;letter-spacing:-.8px;line-height:1.4;margin-top:14px}.robot-results h3>span{color:var(--accent)}.robot-results>div>p:not(.eyebrow){margin-top:18px;color:var(--muted)}.robot-results .table-wrap{margin:0}.robot-results .media-note{font-size:14px;line-height:1.8}
+@media(max-width:850px){.robot-setup{gap:22px;grid-template-columns:1fr 1fr}.robot-setup>div:last-child{grid-column:1/-1}.robot-results{grid-template-columns:1fr;gap:27px}}
+@media(max-width:550px){.robot-setup{grid-template-columns:1fr;gap:21px;padding-block:24px}.robot-setup>div:last-child{grid-column:auto}.robot-setup dd{font-size:16px}.robot-results{padding-top:30px;margin-top:29px}.robot-results h3{font-size:28px}.robot-results th,.robot-results td{padding-inline:13px}}

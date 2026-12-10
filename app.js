@@ -127,10 +127,10 @@ $$(".clip-button").forEach((button) => button.addEventListener("click", () => {
   video.pause();
   video.src = `assets/videos/rollout-${key}.mp4`;
   video.poster = `assets/posters/rollout-${key}.webp`;
-  video.setAttribute("aria-label", `Robot manipulation clip ${number}`);
+  video.setAttribute("aria-label", `Real-robot demo ${number}`);
   video.load();
   if (wasPlaying) video.play().catch(() => {});
-  $("#demo-title").textContent = `Manipulation clip ${number}`;
+  $("#demo-title").textContent = `Real-robot demo ${number}`;
   $$(".clip-button").forEach((item) => { const active = item === button; item.classList.toggle("selected", active); item.setAttribute("aria-pressed", String(active)); });
 }));
 
@@ -168,8 +168,15 @@ fetch("assets/results.json").then((response) => { if (!response.ok) throw new Er
   $("#data-status").textContent = "The default LIBERO results are shown. Additional benchmark data could not be loaded; please reload the page.";
   $("#policy-select").disabled = true;
   $$("#benchmark-controls button").forEach((button) => { button.disabled = true; });
-  $(".ablation-details").hidden = true;
+  $("#results .ablation-details").hidden = true;
 });
+
+fetch("assets/real-robot.json").then((response) => { if (!response.ok) throw new Error("Real-robot results unavailable"); return response.json(); }).then((data) => {
+  $("#real-robot-body").innerHTML = data.results.map((row) => `<tr${row.id === "avatar" ? ' class="ours-row"' : ""}><th scope="row">${escapeHTML(row.label)}</th><td>${row.speedup.toFixed(2)}×</td><td>${row.success.toFixed(1)}</td></tr>`).join("");
+  const avatar = data.results.find((row) => row.id === "avatar");
+  $("#robot-speedup").textContent = `${avatar.speedup.toFixed(2)}×`;
+  $("#robot-success").textContent = `${avatar.success.toFixed(1)}%`;
+}).catch(() => { /* The manuscript-backed task table remains available in HTML. */ });
 
 const analyses = {
   regularity: {alt:"Action trajectories and similarity heatmaps along integration time, neighboring action positions, and overlapping chunks.", caption:"Neighboring action positions become more similar in later integration steps, complementing the declining similarity between integration steps."},

@@ -6,7 +6,7 @@
   <meta name="description" content="AVATAR accelerates flow-based robot action policies through training-free adaptive computation across integration time and action time.">
   <meta name="theme-color" content="#0b111b">
   <meta property="og:title" content="AVATAR · Adaptive Flow-Based Action Policies">
-  <meta property="og:description" content="Compute where motion needs it. Up to 5.67× faster action generation, without retraining.">
+  <meta property="og:description" content="Training-free action generation: up to 5.67× speedup on simulation benchmarks, plus a Piper real-robot task evaluation.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://xxkkxxx.github.io/AVATAR-Website-Pages/assets/posters/rollout-03.webp">
   <link rel="canonical" href="https://xxkkxxx.github.io/AVATAR-Website-Pages/">
@@ -20,7 +20,7 @@
   <header class="site-header">
     <a class="brand" href="#top" aria-label="AVATAR home"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 5v18h20M4 17l7-8 6 5 7-10"/><circle cx="11" cy="9" r="2"/><circle cx="17" cy="14" r="2"/></svg>AVATAR<span>.</span></a>
     <nav id="site-nav" aria-label="Main navigation">
-      <a href="#overview">Overview</a><a href="#method">Method</a><a href="#demonstrations">Demonstrations</a><a href="#results">Results</a><a href="#analysis">Analysis</a>
+      <a href="#overview">Overview</a><a href="#method">Method</a><a href="#demonstrations">Real robot</a><a href="#results">Results</a><a href="#analysis">Analysis</a>
     </nav>
     <div class="nav-controls"><button class="theme-toggle icon-button" aria-label="Switch to dark theme" title="Switch color theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13A8.6 8.6 0 0 1 11 3.5 8.6 8.6 0 1 0 20.5 13Z"/></svg></button><button id="menu-toggle" class="icon-button menu-toggle" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false"><span></span><span></span></button></div>
   </header>
@@ -49,15 +49,15 @@
     </section>
 
     <div class="metrics-strip wrap" aria-label="Reported research highlights">
-      <div><strong>4.93–5.67<span>×</span></strong><p>action-generation speedup</p></div>
+      <div><strong>4.93–5.67<span>×</span></strong><p>speedup on simulation benchmarks</p></div>
       <div><strong>3 <span>policies</span></strong><p>π<sub>0.5</sub> · FastWAM · ImageWAM</p></div>
-      <div><strong>2 <span>benchmarks</span></strong><p>RoboTwin 2.0 · LIBERO</p></div>
+      <div><strong>2 <span>benchmarks</span></strong><p>Simulation: RoboTwin 2.0 · LIBERO</p></div>
       <div><strong>0 <span>retraining</span></strong><p>released checkpoints preserved</p></div>
     </div>
 
     <section class="section wrap" id="overview">
       <div class="section-heading centered reveal"><p class="eyebrow">THE IDEA</p><h2>Not every step needs<br>the same computation.</h2></div>
-      <div class="abstract-copy reveal"><p>Dense iterative inference in flow-based action policies introduces substantial latency at each replanning cycle, posing a major challenge for responsive robotic manipulation. Prior acceleration methods mainly focus on denoising redundancy along integration time and remain limited in three aspects: dependence on task- or model-specific training data, limited explicit adaptation, and largely overlooked action-time redundancy.</p><p>AVATAR is a <strong>training-free adaptive caching framework</strong> that jointly exploits two time dimensions. Along integration time, it allocates denoising computation based on online action dynamics. Along action time, it uses fine-grained caching and latent alignment to reuse vector fields across neighboring and temporally overlapping action tokens. Experiments across three VLA/WAM policies show substantial action-generation acceleration while maintaining task success close to dense inference.</p></div>
+      <div class="abstract-copy reveal"><p>Dense iterative inference in flow-based action policies introduces substantial latency at each replanning cycle, posing a major challenge for responsive robotic manipulation. Prior acceleration methods mainly focus on denoising redundancy along integration time and remain limited in three aspects: dependence on task- or model-specific training data, limited explicit adaptation, and largely overlooked action-time redundancy.</p><p>AVATAR is a <strong>training-free adaptive caching framework</strong> that jointly exploits two time dimensions. Along integration time, it allocates denoising computation based on online action dynamics. Along action time, it uses fine-grained caching and latent alignment to reuse vector fields across neighboring and temporally overlapping action tokens. Experiments across three VLA/WAM policies show substantial action-generation acceleration while maintaining task success close to dense inference. A real-robot study with π<sub>0.5</sub> on an AgileX Piper arm additionally reports a 5.38× action-policy speedup and 66.7% task success, compared with 68.3% for dense inference.</p></div>
       <figure class="paper-figure reveal"><button class="figure-button" data-figure="assets/figures/allocation.webp" aria-label="Enlarge the action-generation lattice figure"><img src="assets/figures/allocation.webp" alt="Dense inference evaluates the entire integration-time and action-time lattice. AVATAR concentrates fresh computation and reuses compatible vector fields." width="1294" height="549" loading="lazy"><span>View full figure</span></button><figcaption>One action-generation lattice. Two complementary sources of redundancy.</figcaption></figure>
     </section>
 
@@ -82,15 +82,18 @@
     </section>
 
     <section class="section demonstrations-section" id="demonstrations">
-      <div class="wrap"><div class="section-heading reveal"><p class="eyebrow">MOTION IN PRACTICE</p><h2>Robot manipulation, in motion.</h2><p>Explore the project’s manipulation footage.</p></div>
-        <div class="demonstration-layout reveal"><div class="main-video"><video id="demo-video" src="assets/videos/rollout-01.mp4" poster="assets/posters/rollout-01.webp" controls playsinline preload="metadata" aria-label="Robot manipulation clip 1"></video><div class="video-caption"><strong id="demo-title">Manipulation clip 1</strong><span>Original playback rate</span></div></div><div class="clip-list" aria-label="Choose a manipulation clip">
-          <button class="clip-button selected" data-clip="1" aria-pressed="true"><img src="assets/posters/rollout-01.webp" alt="" loading="lazy"><span>Manipulation clip 1<small>View the rollout</small></span></button>
-          <button class="clip-button" data-clip="2" aria-pressed="false"><img src="assets/posters/rollout-02.webp" alt="" loading="lazy"><span>Manipulation clip 2<small>View the rollout</small></span></button>
-          <button class="clip-button" data-clip="3" aria-pressed="false"><img src="assets/posters/rollout-03.webp" alt="" loading="lazy"><span>Manipulation clip 3<small>View the rollout</small></span></button>
-          <button class="clip-button" data-clip="4" aria-pressed="false"><img src="assets/posters/rollout-04.webp" alt="" loading="lazy"><span>Manipulation clip 4<small>View the rollout</small></span></button>
-          <button class="clip-button" data-clip="5" aria-pressed="false"><img src="assets/posters/rollout-05.webp" alt="" loading="lazy"><span>Manipulation clip 5<small>View the rollout</small></span></button>
-          <button class="clip-button" data-clip="6" aria-pressed="false"><img src="assets/posters/rollout-06.webp" alt="" loading="lazy"><span>Manipulation clip 6<small>View the rollout</small></span></button>
-        </div></div><p class="media-note">Clips illustrate robot manipulation, not a wall-clock comparison. The speedups below measure action-policy inference; video playback is not accelerated.</p>
+      <div class="wrap"><div class="section-heading reveal"><p class="eyebrow">REAL-ROBOT EVALUATION</p><h2>From the policy<br>to a physical robot.</h2><p>Place Blocks on Plates with π<sub>0.5</sub> on an AgileX Piper arm.</p></div>
+        <dl class="robot-setup reveal"><div><dt>Robot &amp; policy</dt><dd>AgileX Piper · π<sub>0.5</sub></dd></div><div><dt>Observations</dt><dd>External scene camera + wrist-mounted camera</dd></div><div><dt>Task</dt><dd>Place Blocks on Plates</dd></div></dl>
+        <div class="demonstration-layout reveal"><div class="main-video"><video id="demo-video" src="assets/videos/rollout-01.mp4" poster="assets/posters/rollout-01.webp" controls playsinline preload="metadata" aria-label="Real-robot demo 1"></video><div class="video-caption"><strong id="demo-title">Real-robot demo 1</strong><span>Original playback rate</span></div></div><div class="clip-list" aria-label="Choose a real-robot demonstration">
+          <button class="clip-button selected" data-clip="1" aria-pressed="true"><img src="assets/posters/rollout-01.webp" alt="" loading="lazy"><span>Real-robot demo 1<small>View the rollout</small></span></button>
+          <button class="clip-button" data-clip="2" aria-pressed="false"><img src="assets/posters/rollout-02.webp" alt="" loading="lazy"><span>Real-robot demo 2<small>View the rollout</small></span></button>
+          <button class="clip-button" data-clip="3" aria-pressed="false"><img src="assets/posters/rollout-03.webp" alt="" loading="lazy"><span>Real-robot demo 3<small>View the rollout</small></span></button>
+          <button class="clip-button" data-clip="4" aria-pressed="false"><img src="assets/posters/rollout-04.webp" alt="" loading="lazy"><span>Real-robot demo 4<small>View the rollout</small></span></button>
+          <button class="clip-button" data-clip="5" aria-pressed="false"><img src="assets/posters/rollout-05.webp" alt="" loading="lazy"><span>Real-robot demo 5<small>View the rollout</small></span></button>
+          <button class="clip-button" data-clip="6" aria-pressed="false"><img src="assets/posters/rollout-06.webp" alt="" loading="lazy"><span>Real-robot demo 6<small>View the rollout</small></span></button>
+        </div></div><p class="media-note">These six demonstrations accompany the real-robot manuscript. Individual clips have no per-method or trial-success annotations and are qualitative, not a paired method comparison. Playback is not accelerated.</p>
+        <div class="robot-results reveal"><div><p class="eyebrow">PIPER TASK RESULTS</p><h3><span id="robot-speedup">5.38×</span> action-policy speedup.</h3><p>AVATAR achieves <strong id="robot-success">66.7%</strong> task success, compared with <strong>68.3%</strong> for dense inference.</p><p class="media-note">Task-level results are reported separately from the older 27-chunk policy-timing inventory, which remains in the paper’s appendix. No trial counts or confidence intervals are inferred from the aggregate rates.</p></div><div class="table-wrap" tabindex="0" role="region" aria-label="Real-robot task evaluation"><table><caption>Place Blocks on Plates · π0.5 · AgileX Piper</caption><thead><tr><th scope="col">Method</th><th scope="col">Speedup</th><th scope="col">Success (%)</th></tr></thead><tbody id="real-robot-body"><tr><th scope="row">Dense</th><td>1.00×</td><td>68.3</td></tr><tr><th scope="row">EfficientVLA</th><td>3.15×</td><td>51.7</td></tr><tr><th scope="row">BAC</th><td>4.24×</td><td>61.6</td></tr><tr class="ours-row"><th scope="row">AVATAR</th><td>5.38×</td><td>66.7</td></tr></tbody></table></div></div>
+        <details class="ablation-details"><summary>Inspect the real-robot trajectory frames<span aria-hidden="true">+</span></summary><figure class="paper-figure"><button class="figure-button" data-figure="assets/figures/real-robot.webp" aria-label="Enlarge the real-robot trajectory frames"><img src="assets/figures/real-robot.webp" alt="Real-robot Demo 1 and Demo 3, each showing a colored block at the beginning, middle and end of a block-placement trajectory." width="1112" height="1003" loading="lazy"><span>View full figure</span></button><figcaption>Demo 1 and Demo 3 in the manuscript. Each column proceeds from the beginning to the middle and end of one recorded trajectory.</figcaption></figure></details>
       </div>
     </section>
 

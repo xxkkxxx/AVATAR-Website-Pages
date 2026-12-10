@@ -1,0 +1,41 @@
+{
+  "source": "sec/4_real_robot.tex:tab:real-robot-task",
+  "policy": "pi05",
+  "robot": "AgileX Piper",
+  "cameras": [
+    "External scene camera",
+    "Wrist-mounted camera"
+  ],
+  "task": "Place Blocks on Plates",
+  "trial_count": null,
+  "absolute_latency_available": false,
+  "separate_from_27_chunk_timing_inventory": true,
+  "media_source_verified": true,
+  "clips_have_per_method_labels": false,
+  "results": [
+    {
+      "id": "dense",
+      "label": "Dense",
+      "speedup": 1.0,
+      "success": 68.3
+    },
+    {
+      "id": "efficientvla",
+      "label": "EfficientVLA",
+      "speedup": 3.15,
+      "success": 51.7
+    },
+    {
+      "id": "bac",
+      "label": "BAC",
+      "speedup": 4.24,
+      "success": 61.6
+    },
+    {
+      "id": "avatar",
+      "label": "AVATAR",
+      "speedup": 5.38,
+      "success": 66.7
+    }
+  ]
+}
