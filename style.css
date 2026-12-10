@@ -11,3 +11,4 @@ html{scroll-padding-top:84px}.section{scroll-margin-top:0}/* Hardware setup and 
 @media(max-width:550px){.robot-setup{grid-template-columns:1fr;gap:21px;padding-block:24px}.robot-setup>div:last-child{grid-column:auto}.robot-setup dd{font-size:16px}.robot-results{padding-top:30px;margin-top:29px}.robot-results h3{font-size:28px}.robot-results th,.robot-results td{padding-inline:13px}}
 
 .regularity-section{background:var(--soft);border-block:1px solid var(--line)}
+.overview-lattice{max-width:880px;margin-inline:auto}
