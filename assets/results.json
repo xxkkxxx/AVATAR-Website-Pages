@@ -1,0 +1,438 @@
+{
+  "source": "sec/4_experiments.tex",
+  "latency_scope": "Action Expert time per planning chunk, not end-to-end control latency",
+  "policies": [
+    {
+      "id": "pi05",
+      "label": "π0.5",
+      "benchmarks": {
+        "robotwin": {
+          "main": [
+            {
+              "id": "dense",
+              "label": "Dense",
+              "success": 79.7,
+              "latency": 196.6,
+              "speedup": 1.0
+            },
+            {
+              "id": "efficientvla",
+              "label": "EfficientVLA",
+              "success": 71.2,
+              "latency": 99.8,
+              "speedup": 1.97
+            },
+            {
+              "id": "bac",
+              "label": "BAC",
+              "success": 74.6,
+              "latency": 76.9,
+              "speedup": 2.56
+            },
+            {
+              "id": "avatar",
+              "label": "AVATAR",
+              "success": 78.9,
+              "latency": 37.5,
+              "speedup": 5.24
+            }
+          ],
+          "ablation": [
+            {
+              "id": "dense",
+              "label": "Dense",
+              "success": 79.7,
+              "latency": 196.6,
+              "speedup": 1.0
+            },
+            {
+              "id": "fixed",
+              "label": "Fixed integration",
+              "success": 71.6,
+              "latency": 84.9,
+              "speedup": 2.32
+            },
+            {
+              "id": "adaptive",
+              "label": "Adaptive integration",
+              "success": 79.2,
+              "latency": 80.6,
+              "speedup": 2.44
+            },
+            {
+              "id": "cross",
+              "label": "+ cross-chunk reuse",
+              "success": 78.7,
+              "latency": 61.3,
+              "speedup": 3.21
+            },
+            {
+              "id": "within",
+              "label": "+ within-chunk reuse",
+              "success": 78.9,
+              "latency": 37.5,
+              "speedup": 5.24
+            }
+          ]
+        },
+        "libero": {
+          "main": [
+            {
+              "id": "dense",
+              "label": "Dense",
+              "success": 97.1,
+              "latency": 188.9,
+              "speedup": 1.0
+            },
+            {
+              "id": "efficientvla",
+              "label": "EfficientVLA",
+              "success": 96.4,
+              "latency": 86.4,
+              "speedup": 2.19
+            },
+            {
+              "id": "bac",
+              "label": "BAC",
+              "success": 95.9,
+              "latency": 72.1,
+              "speedup": 2.62
+            },
+            {
+              "id": "avatar",
+              "label": "AVATAR",
+              "success": 96.2,
+              "latency": 33.3,
+              "speedup": 5.67
+            }
+          ],
+          "ablation": [
+            {
+              "id": "dense",
+              "label": "Dense",
+              "success": 97.1,
+              "latency": 188.9,
+              "speedup": 1.0
+            },
+            {
+              "id": "fixed",
+              "label": "Fixed integration",
+              "success": 95.8,
+              "latency": 81.3,
+              "speedup": 2.32
+            },
+            {
+              "id": "adaptive",
+              "label": "Adaptive integration",
+              "success": 96.0,
+              "latency": 79.0,
+              "speedup": 2.39
+            },
+            {
+              "id": "cross",
+              "label": "+ cross-chunk reuse",
+              "success": 97.5,
+              "latency": 56.5,
+              "speedup": 3.34
+            },
+            {
+              "id": "within",
+              "label": "+ within-chunk reuse",
+              "success": 96.2,
+              "latency": 33.3,
+              "speedup": 5.67
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fastwam",
+      "label": "FastWAM",
+      "benchmarks": {
+        "robotwin": {
+          "main": [
+            {
+              "id": "dense",
+              "label": "Dense",
+              "success": 91.4,
+              "latency": 364.7,
+              "speedup": 1.0
+            },
+            {
+              "id": "efficientvla",
+              "label": "EfficientVLA",
+              "success": 87.8,
+              "latency": 128.4,
+              "speedup": 2.84
+            },
+            {
+              "id": "bac",
+              "label": "BAC",
+              "success": 89.4,
+              "latency": 117.9,
+              "speedup": 3.09
+            },
+            {
+              "id": "avatar",
+              "label": "AVATAR",
+              "success": 90.2,
+              "latency": 65.8,
+              "speedup": 5.54
+            }
+          ],
+          "ablation": [
+            {
+              "id": "dense",
+              "label": "Dense",
+              "success": 91.4,
+              "latency": 364.7,
+              "speedup": 1.0
+            },
+            {
+              "id": "fixed",
+              "label": "Fixed integration",
+              "success": 86.3,
+              "latency": 154.0,
+              "speedup": 2.37
+            },
+            {
+              "id": "adaptive",
+              "label": "Adaptive integration",
+              "success": 91.8,
+              "latency": 146.4,
+              "speedup": 2.49
+            },
+            {
+              "id": "cross",
+              "label": "+ cross-chunk reuse",
+              "success": 90.0,
+              "latency": 82.2,
+              "speedup": 4.44
+            },
+            {
+              "id": "within",
+              "label": "+ within-chunk reuse",
+              "success": 90.2,
+              "latency": 65.8,
+              "speedup": 5.54
+            }
+          ]
+        },
+        "libero": {
+          "main": [
+            {
+              "id": "dense",
+              "label": "Dense",
+              "success": 97.2,
+              "latency": 325.0,
+              "speedup": 1.0
+            },
+            {
+              "id": "efficientvla",
+              "label": "EfficientVLA",
+              "success": 96.3,
+              "latency": 120.2,
+              "speedup": 2.7
+            },
+            {
+              "id": "bac",
+              "label": "BAC",
+              "success": 97.0,
+              "latency": 113.7,
+              "speedup": 2.86
+            },
+            {
+              "id": "avatar",
+              "label": "AVATAR",
+              "success": 97.5,
+              "latency": 57.7,
+              "speedup": 5.63
+            }
+          ],
+          "ablation": [
+            {
+              "id": "dense",
+              "label": "Dense",
+              "success": 97.2,
+              "latency": 325.0,
+              "speedup": 1.0
+            },
+            {
+              "id": "fixed",
+              "label": "Fixed integration",
+              "success": 96.3,
+              "latency": 142.4,
+              "speedup": 2.28
+            },
+            {
+              "id": "adaptive",
+              "label": "Adaptive integration",
+              "success": 97.4,
+              "latency": 139.6,
+              "speedup": 2.33
+            },
+            {
+              "id": "cross",
+              "label": "+ cross-chunk reuse",
+              "success": 96.9,
+              "latency": 71.2,
+              "speedup": 4.56
+            },
+            {
+              "id": "within",
+              "label": "+ within-chunk reuse",
+              "success": 97.5,
+              "latency": 57.7,
+              "speedup": 5.63
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "imagewam",
+      "label": "ImageWAM",
+      "benchmarks": {
+        "robotwin": {
+          "main": [
+            {
+              "id": "dense",
+              "label": "Dense",
+              "success": 92.1,
+              "latency": 143.4,
+              "speedup": 1.0
+            },
+            {
+              "id": "efficientvla",
+              "label": "EfficientVLA",
+              "success": 87.5,
+              "latency": 89.2,
+              "speedup": 1.61
+            },
+            {
+              "id": "bac",
+              "label": "BAC",
+              "success": 88.8,
+              "latency": 62.5,
+              "speedup": 2.29
+            },
+            {
+              "id": "avatar",
+              "label": "AVATAR",
+              "success": 91.2,
+              "latency": 29.0,
+              "speedup": 4.94
+            }
+          ],
+          "ablation": [
+            {
+              "id": "dense",
+              "label": "Dense",
+              "success": 92.1,
+              "latency": 143.4,
+              "speedup": 1.0
+            },
+            {
+              "id": "fixed",
+              "label": "Fixed integration",
+              "success": 89.7,
+              "latency": 68.9,
+              "speedup": 2.08
+            },
+            {
+              "id": "adaptive",
+              "label": "Adaptive integration",
+              "success": 91.8,
+              "latency": 65.0,
+              "speedup": 2.21
+            },
+            {
+              "id": "cross",
+              "label": "+ cross-chunk reuse",
+              "success": 91.3,
+              "latency": 49.8,
+              "speedup": 2.88
+            },
+            {
+              "id": "within",
+              "label": "+ within-chunk reuse",
+              "success": 91.2,
+              "latency": 29.0,
+              "speedup": 4.94
+            }
+          ]
+        },
+        "libero": {
+          "main": [
+            {
+              "id": "dense",
+              "label": "Dense",
+              "success": 97.6,
+              "latency": 162.8,
+              "speedup": 1.0
+            },
+            {
+              "id": "efficientvla",
+              "label": "EfficientVLA",
+              "success": 97.0,
+              "latency": 88.0,
+              "speedup": 1.85
+            },
+            {
+              "id": "bac",
+              "label": "BAC",
+              "success": 96.9,
+              "latency": 66.4,
+              "speedup": 2.45
+            },
+            {
+              "id": "avatar",
+              "label": "AVATAR",
+              "success": 97.2,
+              "latency": 33.0,
+              "speedup": 4.93
+            }
+          ],
+          "ablation": [
+            {
+              "id": "dense",
+              "label": "Dense",
+              "success": 97.6,
+              "latency": 162.8,
+              "speedup": 1.0
+            },
+            {
+              "id": "fixed",
+              "label": "Fixed integration",
+              "success": 96.4,
+              "latency": 72.9,
+              "speedup": 2.23
+            },
+            {
+              "id": "adaptive",
+              "label": "Adaptive integration",
+              "success": 98.0,
+              "latency": 71.7,
+              "speedup": 2.27
+            },
+            {
+              "id": "cross",
+              "label": "+ cross-chunk reuse",
+              "success": 97.7,
+              "latency": 51.0,
+              "speedup": 3.19
+            },
+            {
+              "id": "within",
+              "label": "+ within-chunk reuse",
+              "success": 97.2,
+              "latency": 33.0,
+              "speedup": 4.93
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

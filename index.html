@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AVATAR accelerates flow-based robot action policies through training-free adaptive computation across integration time and action time.">
+  <meta name="theme-color" content="#0b111b">
+  <meta property="og:title" content="AVATAR · Adaptive Flow-Based Action Policies">
+  <meta property="og:description" content="Compute where motion needs it. Up to 5.67× faster action generation, without retraining.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/posters/rollout-03.webp">
+  <title>AVATAR · Adaptive Flow-Based Action Policies</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="AVATAR home"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 5v18h20M4 17l7-8 6 5 7-10"/><circle cx="11" cy="9" r="2"/><circle cx="17" cy="14" r="2"/></svg>AVATAR<span>.</span></a>
+    <nav id="site-nav" aria-label="Main navigation">
+      <a href="#overview">Overview</a><a href="#method">Method</a><a href="#demonstrations">Demonstrations</a><a href="#results">Results</a><a href="#analysis">Analysis</a>
+    </nav>
+    <div class="nav-controls"><button class="theme-toggle icon-button" aria-label="Switch to dark theme" title="Switch color theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13A8.6 8.6 0 0 1 11 3.5 8.6 8.6 0 1 0 20.5 13Z"/></svg></button><button id="menu-toggle" class="icon-button menu-toggle" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false"><span></span><span></span></button></div>
+  </header>
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
+  <main id="main">
+    <section class="hero" id="top" aria-label="AVATAR research overview">
+      <div class="hero-wall" aria-hidden="true">
+        <div class="hero-grid">
+          <video data-src="assets/videos/rollout-01.mp4" poster="assets/posters/rollout-01.webp" muted loop playsinline preload="none" tabindex="-1"></video>
+          <video data-src="assets/videos/rollout-03.mp4" poster="assets/posters/rollout-03.webp" muted loop playsinline preload="none" tabindex="-1"></video>
+          <video data-src="assets/videos/rollout-05.mp4" poster="assets/posters/rollout-05.webp" muted loop playsinline preload="none" tabindex="-1"></video>
+          <video data-src="assets/videos/rollout-02.mp4" poster="assets/posters/rollout-02.webp" muted loop playsinline preload="none" tabindex="-1"></video>
+          <video data-src="assets/videos/rollout-04.mp4" poster="assets/posters/rollout-04.webp" muted loop playsinline preload="none" tabindex="-1"></video>
+          <video data-src="assets/videos/rollout-06.mp4" poster="assets/posters/rollout-06.webp" muted loop playsinline preload="none" tabindex="-1"></video>
+        </div>
+      </div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-content wrap">
+        <p class="eyebrow">TRAINING-FREE ROBOT POLICY ACCELERATION</p>
+        <h1><span class="gradient-word">AVATAR</span><span class="paper-title">Accelerating Flow-Based Action Policies via<br class="desktop-break"> Adaptive Velocity Allocation across Trajectory and Refinement</span></h1>
+        <p class="hero-tagline">Compute where <em>motion needs it.</em></p>
+        <div class="hero-actions"><a class="button primary" href="assets/documents/avatar-paper.pdf" target="_blank" rel="noopener">Read the paper</a><a class="button ghost" href="#results">Explore the results</a><a class="button ghost" href="#citation">BibTeX</a></div>
+        <p class="author-line">Anonymous authors <span>·</span> AAAI 2027</p>
+      </div>
+      <div class="hero-bottom wrap"><span>INTEGRATION TIME + ACTION TIME</span><a class="scroll-hint" href="#overview">Scroll to explore</a><button id="background-toggle" aria-pressed="true">Pause background</button></div>
+    </section>
+
+    <div class="metrics-strip wrap" aria-label="Reported research highlights">
+      <div><strong>4.93–5.67<span>×</span></strong><p>action-generation speedup</p></div>
+      <div><strong>3 <span>policies</span></strong><p>π<sub>0.5</sub> · FastWAM · ImageWAM</p></div>
+      <div><strong>2 <span>benchmarks</span></strong><p>RoboTwin 2.0 · LIBERO</p></div>
+      <div><strong>0 <span>retraining</span></strong><p>released checkpoints preserved</p></div>
+    </div>
+
+    <section class="section wrap" id="overview">
+      <div class="section-heading centered reveal"><p class="eyebrow">THE IDEA</p><h2>Not every step needs<br>the same computation.</h2></div>
+      <div class="abstract-copy reveal"><p>Dense iterative inference in flow-based action policies introduces substantial latency at each replanning cycle, posing a major challenge for responsive robotic manipulation. Prior acceleration methods mainly focus on denoising redundancy along integration time and remain limited in three aspects: dependence on task- or model-specific training data, limited explicit adaptation, and largely overlooked action-time redundancy.</p><p>AVATAR is a <strong>training-free adaptive caching framework</strong> that jointly exploits two time dimensions. Along integration time, it allocates denoising computation based on online action dynamics. Along action time, it uses fine-grained caching and latent alignment to reuse vector fields across neighboring and temporally overlapping action tokens. Experiments across three VLA/WAM policies show substantial action-generation acceleration while maintaining task success close to dense inference.</p></div>
+      <figure class="paper-figure reveal"><button class="figure-button" data-figure="assets/figures/allocation.webp" aria-label="Enlarge the action-generation lattice figure"><img src="assets/figures/allocation.webp" alt="Dense inference evaluates the entire integration-time and action-time lattice. AVATAR concentrates fresh computation and reuses compatible vector fields." width="1294" height="549" loading="lazy"><span>View full figure</span></button><figcaption>One action-generation lattice. Two complementary sources of redundancy.</figcaption></figure>
+    </section>
+
+    <section class="section allocation-section" aria-labelledby="allocation-title">
+      <div class="wrap allocation-layout">
+        <div class="allocation-copy reveal"><p class="eyebrow">EXPLORE THE ALLOCATION</p><h2 id="allocation-title">Two clocks.<br>One compute budget.</h2><p>Integration steps refine the prediction. Action positions describe the future motion. AVATAR decides <em>when</em> to compute and <em>which positions</em> need fresh evaluation.</p><p>The first step is always dense. Later evaluations concentrate near refinement, while validated neighbors and overlapping positions reuse predictions.</p><p class="diagram-note">Conceptual illustration with 10 integration steps and 16 action positions. The allocation below illustrates the mechanism, not a measured cache trace.</p></div>
+        <div class="lattice-panel reveal">
+          <div class="panel-toolbar"><div class="segmented" id="allocation-mode" aria-label="Allocation mode"><button data-mode="dense" aria-pressed="false">Dense inference</button><button data-mode="avatar" class="selected" aria-pressed="true">AVATAR</button></div><button id="allocation-play" class="text-button" aria-pressed="true">Pause</button></div>
+          <div class="lattice-axis">FUTURE ACTION POSITIONS</div>
+          <div class="lattice-shell"><span class="vertical-axis">INTEGRATION STEPS</span><div id="lattice" aria-hidden="true"></div></div>
+          <div class="lattice-legend"><span><i class="fresh"></i>Fresh</span><span><i class="integration"></i>Step reuse</span><span><i class="within"></i>Within-chunk</span><span><i class="cross"></i>Cross-chunk</span></div>
+          <div class="budget-control"><label for="budget">Fresh-step budget <output id="budget-value">4 / 10</output></label><input id="budget" type="range" min="2" max="6" value="4" step="1"><div class="budget-labels"><span>Lower refinement demand</span><span>Higher refinement demand</span></div></div>
+          <p class="lattice-summary" id="lattice-summary" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="method">
+      <div class="section-heading reveal"><p class="eyebrow">THE FRAMEWORK</p><h2>Make every fresh evaluation count.</h2><p>A dense first step guides adaptive allocation; compatible predictions do the rest.</p></div>
+      <figure class="paper-figure reveal"><button class="figure-button" data-figure="assets/figures/framework.webp" aria-label="Enlarge the AVATAR framework"><img src="assets/figures/framework.webp" alt="AVATAR framework with shared overlap noise, integration-time routing, within-chunk anchor grouping, cross-chunk caching, and full-horizon Euler updates." width="2189" height="1009" loading="lazy"><span>View full figure</span></button></figure>
+      <div class="method-steps reveal"><article><span class="step-symbol integration-symbol" aria-hidden="true"></span><h3>Route along integration time</h3><p>The first-step gripper-velocity variation predicts refinement demand. A calibrated routing rule reserves fresh evaluations for informative late steps.</p></article><article><span class="step-symbol within-symbol" aria-hidden="true"></span><h3>Reuse within a chunk</h3><p>Compatible neighboring positions form local groups. One anchor per group receives a fresh Action Expert evaluation, then shares its vector field.</p></article><article><span class="step-symbol cross-symbol" aria-hidden="true"></span><h3>Align across chunks</h3><p>Overlapping positions share initial noise. A first-step compatibility gate validates reuse of the previous chunk’s applied vector-field trace.</p></article></div>
+    </section>
+
+    <section class="section demonstrations-section" id="demonstrations">
+      <div class="wrap"><div class="section-heading reveal"><p class="eyebrow">MOTION IN PRACTICE</p><h2>Robot manipulation, in motion.</h2><p>Explore the project’s manipulation footage.</p></div>
+        <div class="demonstration-layout reveal"><div class="main-video"><video id="demo-video" src="assets/videos/rollout-01.mp4" poster="assets/posters/rollout-01.webp" controls playsinline preload="metadata" aria-label="Robot manipulation clip 1"></video><div class="video-caption"><strong id="demo-title">Manipulation clip 1</strong><span>Original playback rate</span></div></div><div class="clip-list" aria-label="Choose a manipulation clip">
+          <button class="clip-button selected" data-clip="1" aria-pressed="true"><img src="assets/posters/rollout-01.webp" alt="" loading="lazy"><span>Manipulation clip 1<small>View the rollout</small></span></button>
+          <button class="clip-button" data-clip="2" aria-pressed="false"><img src="assets/posters/rollout-02.webp" alt="" loading="lazy"><span>Manipulation clip 2<small>View the rollout</small></span></button>
+          <button class="clip-button" data-clip="3" aria-pressed="false"><img src="assets/posters/rollout-03.webp" alt="" loading="lazy"><span>Manipulation clip 3<small>View the rollout</small></span></button>
+          <button class="clip-button" data-clip="4" aria-pressed="false"><img src="assets/posters/rollout-04.webp" alt="" loading="lazy"><span>Manipulation clip 4<small>View the rollout</small></span></button>
+          <button class="clip-button" data-clip="5" aria-pressed="false"><img src="assets/posters/rollout-05.webp" alt="" loading="lazy"><span>Manipulation clip 5<small>View the rollout</small></span></button>
+          <button class="clip-button" data-clip="6" aria-pressed="false"><img src="assets/posters/rollout-06.webp" alt="" loading="lazy"><span>Manipulation clip 6<small>View the rollout</small></span></button>
+        </div></div><p class="media-note">Clips illustrate robot manipulation, not a wall-clock comparison. The speedups below measure action-policy inference; video playback is not accelerated.</p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="results">
+      <div class="section-heading reveal"><p class="eyebrow">QUANTITATIVE EVALUATION</p><h2>Less waiting.<br>Comparable task success.</h2><p>Matched comparisons across VLA and world-action policies.</p></div>
+      <div class="results-controls reveal"><div class="segmented" id="benchmark-controls" aria-label="Benchmark"><button data-benchmark="libero" class="selected" aria-pressed="true">LIBERO</button><button data-benchmark="robotwin" aria-pressed="false">RoboTwin 2.0</button></div><label class="policy-control" for="policy-select">Policy <span class="select-wrap"><select id="policy-select"><option value="pi05">π0.5</option><option value="fastwam">FastWAM</option><option value="imagewam">ImageWAM</option></select></span></label></div>
+      <div class="results-feature reveal"><div class="latency-heading"><div><p class="eyebrow">ACTION-POLICY LATENCY</p><h3><span id="dense-latency">188.9</span><span class="to-word">to</span><span id="avatar-latency">33.3</span> <small>ms</small></h3></div><div class="speedup-badge"><strong id="result-speedup">5.67×</strong><span>faster action generation</span></div></div><div id="latency-chart" class="latency-chart" aria-label="Latency comparison chart"></div></div>
+      <div class="table-wrap reveal" tabindex="0" role="region" aria-label="Scrollable main results"><table><caption id="results-caption">LIBERO · π0.5</caption><thead><tr><th scope="col">Method</th><th scope="col">Success (%)</th><th scope="col">Latency (ms)</th><th scope="col">Speedup</th></tr></thead><tbody id="results-body"><tr><th scope="row">Dense</th><td>97.1</td><td>188.9</td><td>1.00×</td></tr><tr><th scope="row">EfficientVLA</th><td>96.4</td><td>86.4</td><td>2.19×</td></tr><tr><th scope="row">BAC</th><td>95.9</td><td>72.1</td><td>2.62×</td></tr><tr class="ours-row"><th scope="row">AVATAR</th><td>96.2</td><td>33.3</td><td>5.67×</td></tr></tbody></table></div>
+      <p class="results-note" id="benchmark-note">LIBERO reports the unweighted mean over its four official suites.</p><p class="results-note">Latency covers model-only Action Expert computation per planning chunk, not end-to-end control latency. Batch size 1, explicit CUDA synchronization, NVIDIA RTX 6000 Ada. Values are reproduced from the manuscript.</p>
+      <details class="ablation-details reveal"><summary>Explore the component ablations<span aria-hidden="true">+</span></summary><p>Each row adds the indicated component to the preceding adaptive configuration. The final row is the complete AVATAR policy.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable ablation results"><table><caption id="ablation-caption">LIBERO · π0.5 · component ablations</caption><thead><tr><th scope="col">Configuration</th><th scope="col">Success (%)</th><th scope="col">Latency (ms)</th><th scope="col">Speedup</th></tr></thead><tbody id="ablation-body"></tbody></table></div></details>
+      <p id="data-status" class="data-status" role="status"></p>
+    </section>
+
+    <section class="section analysis-section" id="analysis"><div class="wrap">
+      <div class="section-heading reveal"><p class="eyebrow">UNDERSTANDING THE REDUNDANCY</p><h2>Structured. Non-uniform.<br>Action-aware.</h2><p>The paper’s diagnostics explain why these two time dimensions complement each other.</p></div>
+      <div class="analysis-tabs reveal" aria-label="Choose an analysis"><button class="selected" data-analysis="regularity" aria-pressed="true">Two time dimensions</button><button data-analysis="probe" aria-pressed="false">First-step probe</button><button data-analysis="reuse" aria-pressed="false">Cross-chunk reuse</button></div>
+      <figure class="paper-figure reveal"><button id="analysis-figure" class="figure-button" data-figure="assets/figures/regularity.webp" aria-label="Enlarge the selected analysis"><img id="analysis-image" src="assets/figures/regularity.webp" alt="Action trajectories and similarity heatmaps along integration time, neighboring action positions, and overlapping chunks." width="1738" height="522" loading="lazy"><span>View full figure</span></button><figcaption id="analysis-caption">Neighboring action positions become more similar in later integration steps, complementing the declining similarity between integration steps.</figcaption></figure>
+      <div class="analysis-footnotes"><p><strong>A useful signal, with a boundary.</strong> The first-step gripper probe predicts refinement demand well on several LIBERO suites, but is less discriminative on Goal tasks with limited gripper variation. The paper reports this limitation alongside the pooled and task-wise metrics.</p><p><strong>Compatibility matters.</strong> Shared noise aligns the start of overlapping trajectories; a first-step compatibility gate remains necessary because the conditioning context changes between replanning cycles.</p></div>
+    </div></section>
+
+    <section class="section wrap citation-section" id="citation"><div class="section-heading"><p class="eyebrow">REFERENCE</p><h2>Citation</h2><p>Anonymous manuscript version. Author information is intentionally omitted.</p></div><div class="citation-box"><button class="text-button" id="copy-citation">Copy BibTeX</button><pre id="bibtex">@misc{avatar2027,
+  title = {AVATAR: Accelerating Flow-Based Action Policies
+    via Adaptive Velocity Allocation across Trajectory and Refinement},
+  year = {2027},
+  howpublished = {AAAI 2027},
+  note = {Anonymous manuscript version}
+}</pre><span id="copy-status" role="status"></span></div></section>
+  </main>
+  <footer class="footer wrap"><a class="brand" href="#top">AVATAR<span>.</span></a><p>Compute where motion needs it.</p><a href="assets/documents/avatar-paper.pdf" target="_blank" rel="noopener">Paper with appendix</a></footer>
+  <dialog id="figure-dialog" aria-label="Expanded paper figure"><button id="close-figure" class="dialog-close" aria-label="Close expanded figure">Close</button><img id="expanded-figure" alt=""></dialog>
+  <noscript><p class="noscript-message wrap">The paper, figures, main results and demonstration player are available without JavaScript. Enable JavaScript to switch benchmarks, explore allocation and use the full clip gallery.</p></noscript>
+</body>
+</html>
