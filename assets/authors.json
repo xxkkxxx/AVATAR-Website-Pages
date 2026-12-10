@@ -1,0 +1,55 @@
+{
+  "authors": [
+    {
+      "name": "Xikang Guan",
+      "affiliations": [
+        1
+      ],
+      "email": "xikangguan@smail.nju.edu.cn",
+      "corresponding": false
+    },
+    {
+      "name": "Yanqi Bao",
+      "affiliations": [
+        2
+      ],
+      "email": "yanqibao1997@gmail.com",
+      "corresponding": false
+    },
+    {
+      "name": "Peiyang Wang",
+      "affiliations": [
+        1
+      ],
+      "email": "py_wang@smail.nju.edu.cn",
+      "corresponding": false
+    },
+    {
+      "name": "Zhengqing Chen",
+      "affiliations": [
+        2
+      ],
+      "email": "zhengqing.chen@horizon.cc",
+      "corresponding": false
+    },
+    {
+      "name": "Jing Huo",
+      "affiliations": [
+        1
+      ],
+      "email": "huojing@nju.edu.cn",
+      "corresponding": true
+    }
+  ],
+  "affiliations": [
+    {
+      "id": 1,
+      "name": "School of Computer Science, Nanjing University"
+    },
+    {
+      "id": 2,
+      "name": "Horizon Robotics"
+    }
+  ],
+  "year": 2027
+}
