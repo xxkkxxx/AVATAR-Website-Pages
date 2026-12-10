@@ -71,52 +71,12 @@ new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; upda
 document.addEventListener("visibilitychange", updateBackground);
 updateBackground();
 
-let allocationMode = "avatar";
-let allocationRunning = !reducedMotion.matches;
-let allocationVisible = false;
-let currentStep = -1;
-function renderLattice() {
-  const budget = Number($("#budget").value);
-  const selected = new Set([0, ...Array.from({length: budget - 1}, (_, i) => 11 - budget + i)]);
-  const anchors = new Set([4, 7, 10, 13]);
-  let fresh = 0;
-  const cells = [];
-  for (let k = 0; k < 10; k++) {
-    for (let h = 0; h < 16; h++) {
-      let category;
-      if (allocationMode === "dense" || k === 0) category = "fresh";
-      else if (!selected.has(k)) category = "integration";
-      else if (h < 4) category = "cross";
-      else category = anchors.has(h) ? "fresh" : "within";
-      if (category === "fresh") fresh++;
-      cells.push(`<span class="lattice-cell ${category}" data-step="${k}"></span>`);
-    }
-  }
-  $("#lattice").innerHTML = cells.join("");
-  $("#budget-value").textContent = allocationMode === "dense" ? "10 / 10" : `${budget} / 10`;
-  $("#budget").disabled = allocationMode === "dense";
-  $("#lattice-summary").innerHTML = `<strong>${fresh} / 160</strong> fresh action-position evaluations in this illustration`;
-  $("#allocation-play").textContent = allocationRunning ? "Pause" : "Play";
-  $("#allocation-play").setAttribute("aria-pressed", String(allocationRunning));
-  currentStep = -1;
-}
-$$("#allocation-mode button").forEach((button) => button.addEventListener("click", () => {
-  allocationMode = button.dataset.mode;
-  $$("#allocation-mode button").forEach((item) => { const active = item === button; item.classList.toggle("selected", active); item.setAttribute("aria-pressed", String(active)); });
-  renderLattice();
-}));
-$("#budget").addEventListener("input", renderLattice);
-$("#allocation-play").addEventListener("click", () => { allocationRunning = !allocationRunning; renderLattice(); });
-new IntersectionObserver(([entry]) => { allocationVisible = entry.isIntersecting; }, {threshold: 0.1}).observe($(".lattice-panel"));
-setInterval(() => {
-  if (!allocationRunning || !allocationVisible || document.hidden) return;
-  $$(".lattice-cell.current-step").forEach((cell) => cell.classList.remove("current-step"));
-  currentStep = (currentStep + 1) % 10;
-  $$(`.lattice-cell[data-step="${currentStep}"]`).forEach((cell) => cell.classList.add("current-step"));
-}, 650);
-renderLattice();
 reducedMotion.addEventListener("change", (event) => {
-  if (event.matches) { backgroundEnabled = false; allocationRunning = false; updateBackground(); renderLattice(); $$(".reveal").forEach((element) => element.classList.add("visible")); }
+  if (event.matches) {
+    backgroundEnabled = false;
+    updateBackground();
+    $$(".reveal").forEach((element) => element.classList.add("visible"));
+  }
 });
 
 $$(".clip-button").forEach((button) => button.addEventListener("click", () => {
@@ -178,20 +138,6 @@ fetch("assets/real-robot.json").then((response) => { if (!response.ok) throw new
   $("#robot-success").textContent = `${avatar.success.toFixed(1)}%`;
 }).catch(() => { /* The manuscript-backed task table remains available in HTML. */ });
 
-const analyses = {
-  regularity: {alt:"Action trajectories and similarity heatmaps along integration time, neighboring action positions, and overlapping chunks.", caption:"Neighboring action positions become more similar in later integration steps, complementing the declining similarity between integration steps."},
-  probe: {alt:"Integration trajectory regularity, gripper-based prediction of high-refinement chunks, and comparison with translation and rotation probes.", caption:"The standard deviation of the first-step gripper-velocity profile is an inexpensive online cue for subsequent refinement demand."},
-  reuse: {alt:"Cross-chunk reuse rates across LIBERO suites and representative RoboTwin tasks.", caption:"Cross-chunk reuse is substantial but task-dependent. AVATAR validates overlapping predictions rather than copying them unconditionally."}
-};
-$$(".analysis-tabs button").forEach((button) => button.addEventListener("click", () => {
-  const key = button.dataset.analysis;
-  const data = analyses[key];
-  $("#analysis-image").src = `assets/figures/${key}.webp`;
-  $("#analysis-image").alt = data.alt;
-  $("#analysis-figure").dataset.figure = `assets/figures/${key}.webp`;
-  $("#analysis-caption").textContent = data.caption;
-  $$(".analysis-tabs button").forEach((item) => { const active = item === button; item.classList.toggle("selected", active); item.setAttribute("aria-pressed", String(active)); });
-}));
 const figureDialog = $("#figure-dialog");
 $$(".figure-button").forEach((button) => button.addEventListener("click", () => {
   $("#expanded-figure").src = button.dataset.figure;

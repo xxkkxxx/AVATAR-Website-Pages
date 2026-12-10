@@ -61,17 +61,11 @@
       <figure class="paper-figure reveal"><button class="figure-button" data-figure="assets/figures/allocation.webp" aria-label="Enlarge the action-generation lattice figure"><img src="assets/figures/allocation.webp" alt="Dense inference evaluates the entire integration-time and action-time lattice. AVATAR concentrates fresh computation and reuses compatible vector fields." width="1294" height="549" loading="lazy"><span>View full figure</span></button><figcaption>One action-generation lattice. Two complementary sources of redundancy.</figcaption></figure>
     </section>
 
-    <section class="section allocation-section" aria-labelledby="allocation-title">
-      <div class="wrap allocation-layout">
-        <div class="allocation-copy reveal"><p class="eyebrow">EXPLORE THE ALLOCATION</p><h2 id="allocation-title">Two clocks.<br>One compute budget.</h2><p>Integration steps refine the prediction. Action positions describe the future motion. AVATAR decides <em>when</em> to compute and <em>which positions</em> need fresh evaluation.</p><p>The first step is always dense. Later evaluations concentrate near refinement, while validated neighbors and overlapping positions reuse predictions.</p><p class="diagram-note">Conceptual illustration with 10 integration steps and 16 action positions. The allocation below illustrates the mechanism, not a measured cache trace.</p></div>
-        <div class="lattice-panel reveal">
-          <div class="panel-toolbar"><div class="segmented" id="allocation-mode" aria-label="Allocation mode"><button data-mode="dense" aria-pressed="false">Dense inference</button><button data-mode="avatar" class="selected" aria-pressed="true">AVATAR</button></div><button id="allocation-play" class="text-button" aria-pressed="true">Pause</button></div>
-          <div class="lattice-axis">FUTURE ACTION POSITIONS</div>
-          <div class="lattice-shell"><span class="vertical-axis">INTEGRATION STEPS</span><div id="lattice" aria-hidden="true"></div></div>
-          <div class="lattice-legend"><span><i class="fresh"></i>Fresh</span><span><i class="integration"></i>Step reuse</span><span><i class="within"></i>Within-chunk</span><span><i class="cross"></i>Cross-chunk</span></div>
-          <div class="budget-control"><label for="budget">Fresh-step budget <output id="budget-value">4 / 10</output></label><input id="budget" type="range" min="2" max="6" value="4" step="1"><div class="budget-labels"><span>Lower refinement demand</span><span>Higher refinement demand</span></div></div>
-          <p class="lattice-summary" id="lattice-summary" role="status"></p>
-        </div>
+    <section class="section regularity-section" id="regularity" aria-labelledby="regularity-title">
+      <div class="wrap">
+        <div class="section-heading reveal"><p class="eyebrow">COMPLEMENTARY REDUNDANCY</p><h2 id="regularity-title">Regularity across<br>two time dimensions.</h2><p>Integration-time and action-time reuse exploit complementary patterns in the same action-generation trajectory.</p></div>
+        <figure class="paper-figure reveal"><button id="regularity-figure" class="figure-button" data-figure="assets/figures/regularity.webp" aria-label="Enlarge the integration-time and action-time regularity figure"><img src="assets/figures/regularity.webp" alt="Action trajectories and similarity heatmaps along integration time, neighboring action positions, and overlapping chunks." width="1738" height="522" loading="lazy"><span>View full figure</span></button><figcaption>Neighboring action positions become more similar in later integration steps, complementing the declining similarity between integration steps.</figcaption></figure>
+        <div class="analysis-footnotes reveal"><p><strong>Along integration time.</strong> Adjacent vector-field predictions remain highly similar during the early, near-linear part of the trajectory. Their similarity declines during late refinement, making fresh evaluations more informative at those later steps.</p><p><strong>Along action time.</strong> Neighboring action positions become more similar during later integration steps. Compatible neighbors can therefore share a representative anchor’s vector field, complementing the reduced opportunity for reuse between integration steps.</p></div>
       </div>
     </section>
 
@@ -108,10 +102,8 @@
     </section>
 
     <section class="section analysis-section" id="analysis"><div class="wrap">
-      <div class="section-heading reveal"><p class="eyebrow">UNDERSTANDING THE REDUNDANCY</p><h2>Structured. Non-uniform.<br>Action-aware.</h2><p>The paper’s diagnostics explain why these two time dimensions complement each other.</p></div>
-      <div class="analysis-tabs reveal" aria-label="Choose an analysis"><button class="selected" data-analysis="regularity" aria-pressed="true">Two time dimensions</button><button data-analysis="probe" aria-pressed="false">First-step probe</button><button data-analysis="reuse" aria-pressed="false">Cross-chunk reuse</button></div>
-      <figure class="paper-figure reveal"><button id="analysis-figure" class="figure-button" data-figure="assets/figures/regularity.webp" aria-label="Enlarge the selected analysis"><img id="analysis-image" src="assets/figures/regularity.webp" alt="Action trajectories and similarity heatmaps along integration time, neighboring action positions, and overlapping chunks." width="1738" height="522" loading="lazy"><span>View full figure</span></button><figcaption id="analysis-caption">Neighboring action positions become more similar in later integration steps, complementing the declining similarity between integration steps.</figcaption></figure>
-      <div class="analysis-footnotes"><p><strong>A useful signal, with a boundary.</strong> The first-step gripper probe predicts refinement demand well on several LIBERO suites, but is less discriminative on Goal tasks with limited gripper variation. The paper reports this limitation alongside the pooled and task-wise metrics.</p><p><strong>Compatibility matters.</strong> Shared noise aligns the start of overlapping trajectories; a first-step compatibility gate remains necessary because the conditioning context changes between replanning cycles.</p></div>
+      <div class="section-heading reveal"><p class="eyebrow">UNDERSTANDING THE REDUNDANCY</p><h2>Read refinement demand<br>from the first step.</h2><p>The first-step gripper-velocity profile provides a lightweight signal for subsequent refinement demand.</p></div>
+      <figure class="paper-figure reveal"><button id="analysis-figure" class="figure-button" data-figure="assets/figures/probe.webp" aria-label="Enlarge the first-step gripper-velocity probe figure"><img id="analysis-image" src="assets/figures/probe.webp" alt="Integration trajectory regularity, gripper-based prediction of high-refinement chunks, and comparison with translation and rotation probes." width="2759" height="781" loading="lazy"><span>View full figure</span></button><figcaption id="analysis-caption">The standard deviation of the first-step gripper-velocity profile is an inexpensive online cue for subsequent refinement demand.</figcaption></figure>
     </div></section>
 
     <section class="section wrap citation-section" id="citation"><div class="section-heading"><p class="eyebrow">REFERENCE</p><h2>Citation</h2><p>Anonymous manuscript version. Author information is intentionally omitted.</p></div><div class="citation-box"><button class="text-button" id="copy-citation">Copy BibTeX</button><pre id="bibtex">@misc{avatar2027,
@@ -124,6 +116,6 @@
   </main>
   <footer class="footer wrap"><a class="brand" href="#top">AVATAR<span>.</span></a><p>Compute where motion needs it.</p><a href="assets/documents/avatar-paper.pdf" target="_blank" rel="noopener">Paper with appendix</a></footer>
   <dialog id="figure-dialog" aria-label="Expanded paper figure"><button id="close-figure" class="dialog-close" aria-label="Close expanded figure">Close</button><img id="expanded-figure" alt=""></dialog>
-  <noscript><p class="noscript-message wrap">The paper, figures, main results and demonstration player are available without JavaScript. Enable JavaScript to switch benchmarks, explore allocation and use the full clip gallery.</p></noscript>
+  <noscript><p class="noscript-message wrap">The paper, figures, main results and demonstration player are available without JavaScript. Enable JavaScript to switch benchmarks and use the full clip gallery.</p></noscript>
 </body>
 </html>
