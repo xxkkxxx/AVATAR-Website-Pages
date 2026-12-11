@@ -7,17 +7,17 @@
         "label": "Green block · right position",
         "detail": "Place Blocks on Plates · matched object, starting position and camera view",
         "after": {
-          "src": "assets/videos/real/green-right/after.mp4",
-          "poster": "assets/posters/real/green-right/after.webp",
-          "duration": 16.39,
+          "src": "assets/videos/real-reviewed-v5-8fc783dd2d/green-right/after.mp4",
+          "poster": "assets/posters/real-reviewed-v5-8fc783dd2d/green-right/after.webp",
+          "duration": 15.68,
           "width": 1280,
           "height": 720,
           "fps": 23.98
         },
         "before": {
-          "src": "assets/videos/real/green-right/before.mp4",
-          "poster": "assets/posters/real/green-right/before.webp",
-          "duration": 26.23,
+          "src": "assets/videos/real-reviewed-v5-8fc783dd2d/green-right/before.mp4",
+          "poster": "assets/posters/real-reviewed-v5-8fc783dd2d/green-right/before.webp",
+          "duration": 23.94,
           "width": 1280,
           "height": 720,
           "fps": 23.98
@@ -28,17 +28,17 @@
         "label": "Blue block · middle position",
         "detail": "Place Blocks on Plates · matched object, starting position and camera view",
         "after": {
-          "src": "assets/videos/real/blue-middle/after.mp4",
-          "poster": "assets/posters/real/blue-middle/after.webp",
-          "duration": 15.14,
+          "src": "assets/videos/real-reviewed-v5-8fc783dd2d/blue-middle/after.mp4",
+          "poster": "assets/posters/real-reviewed-v5-8fc783dd2d/blue-middle/after.webp",
+          "duration": 15.1,
           "width": 1280,
           "height": 720,
           "fps": 23.98
         },
         "before": {
-          "src": "assets/videos/real/blue-middle/before.mp4",
-          "poster": "assets/posters/real/blue-middle/before.webp",
-          "duration": 31.2,
+          "src": "assets/videos/real-reviewed-v5-8fc783dd2d/blue-middle/before.mp4",
+          "poster": "assets/posters/real-reviewed-v5-8fc783dd2d/blue-middle/before.webp",
+          "duration": 27.15,
           "width": 1280,
           "height": 720,
           "fps": 23.98
@@ -49,17 +49,17 @@
         "label": "Red block · middle position",
         "detail": "Place Blocks on Plates · matched object, starting position and camera view",
         "after": {
-          "src": "assets/videos/real/red-middle/after.mp4",
-          "poster": "assets/posters/real/red-middle/after.webp",
-          "duration": 16.6,
+          "src": "assets/videos/real-reviewed-v5-8fc783dd2d/red-middle/after.mp4",
+          "poster": "assets/posters/real-reviewed-v5-8fc783dd2d/red-middle/after.webp",
+          "duration": 15.68,
           "width": 1280,
           "height": 720,
           "fps": 23.98
         },
         "before": {
-          "src": "assets/videos/real/red-middle/before.mp4",
-          "poster": "assets/posters/real/red-middle/before.webp",
-          "duration": 28.82,
+          "src": "assets/videos/real-reviewed-v5-8fc783dd2d/red-middle/before.mp4",
+          "poster": "assets/posters/real-reviewed-v5-8fc783dd2d/red-middle/before.webp",
+          "duration": 26.07,
           "width": 1280,
           "height": 720,
           "fps": 23.98
@@ -70,17 +70,17 @@
         "label": "Green block · left position",
         "detail": "Place Blocks on Plates · matched object, starting position and camera view",
         "after": {
-          "src": "assets/videos/real/green-left/after.mp4",
-          "poster": "assets/posters/real/green-left/after.webp",
-          "duration": 15.72,
+          "src": "assets/videos/real-reviewed-v5-8fc783dd2d/green-left/after.mp4",
+          "poster": "assets/posters/real-reviewed-v5-8fc783dd2d/green-left/after.webp",
+          "duration": 15.22,
           "width": 1280,
           "height": 720,
           "fps": 23.98
         },
         "before": {
-          "src": "assets/videos/real/green-left/before.mp4",
-          "poster": "assets/posters/real/green-left/before.webp",
-          "duration": 27.65,
+          "src": "assets/videos/real-reviewed-v5-8fc783dd2d/green-left/before.mp4",
+          "poster": "assets/posters/real-reviewed-v5-8fc783dd2d/green-left/before.webp",
+          "duration": 24.73,
           "width": 1280,
           "height": 720,
           "fps": 23.98
@@ -91,17 +91,17 @@
         "label": "Blue block · right position",
         "detail": "Place Blocks on Plates · matched object, starting position and camera view",
         "after": {
-          "src": "assets/videos/real/blue-right/after.mp4",
-          "poster": "assets/posters/real/blue-right/after.webp",
-          "duration": 16.18,
+          "src": "assets/videos/real-reviewed-v5-8fc783dd2d/blue-right/after.mp4",
+          "poster": "assets/posters/real-reviewed-v5-8fc783dd2d/blue-right/after.webp",
+          "duration": 15.68,
           "width": 1280,
           "height": 720,
           "fps": 23.98
         },
         "before": {
-          "src": "assets/videos/real/blue-right/before.mp4",
-          "poster": "assets/posters/real/blue-right/before.webp",
-          "duration": 27.82,
+          "src": "assets/videos/real-reviewed-v5-8fc783dd2d/blue-right/before.mp4",
+          "poster": "assets/posters/real-reviewed-v5-8fc783dd2d/blue-right/before.webp",
+          "duration": 26.03,
           "width": 1280,
           "height": 720,
           "fps": 23.98
@@ -112,17 +112,17 @@
         "label": "Red block · left position",
         "detail": "Place Blocks on Plates · matched object, starting position and camera view",
         "after": {
-          "src": "assets/videos/real/red-left/after.mp4",
-          "poster": "assets/posters/real/red-left/after.webp",
-          "duration": 15.93,
+          "src": "assets/videos/real-reviewed-v5-8fc783dd2d/red-left/after.mp4",
+          "poster": "assets/posters/real-reviewed-v5-8fc783dd2d/red-left/after.webp",
+          "duration": 15.22,
           "width": 1280,
           "height": 720,
           "fps": 23.98
         },
         "before": {
-          "src": "assets/videos/real/red-left/before.mp4",
-          "poster": "assets/posters/real/red-left/before.webp",
-          "duration": 28.28,
+          "src": "assets/videos/real-reviewed-v5-8fc783dd2d/red-left/before.mp4",
+          "poster": "assets/posters/real-reviewed-v5-8fc783dd2d/red-left/before.webp",
+          "duration": 25.44,
           "width": 1280,
           "height": 720,
           "fps": 23.98
@@ -133,17 +133,17 @@
         "label": "Green block · middle position",
         "detail": "Place Blocks on Plates · matched object, starting position and camera view",
         "after": {
-          "src": "assets/videos/real/green-middle/after.mp4",
-          "poster": "assets/posters/real/green-middle/after.webp",
-          "duration": 16.47,
+          "src": "assets/videos/real-reviewed-v5-8fc783dd2d/green-middle/after.mp4",
+          "poster": "assets/posters/real-reviewed-v5-8fc783dd2d/green-middle/after.webp",
+          "duration": 15.97,
           "width": 1280,
           "height": 720,
           "fps": 23.98
         },
         "before": {
-          "src": "assets/videos/real/green-middle/before.mp4",
-          "poster": "assets/posters/real/green-middle/before.webp",
-          "duration": 29.99,
+          "src": "assets/videos/real-reviewed-v5-8fc783dd2d/green-middle/before.mp4",
+          "poster": "assets/posters/real-reviewed-v5-8fc783dd2d/green-middle/before.webp",
+          "duration": 27.53,
           "width": 1280,
           "height": 720,
           "fps": 23.98
@@ -154,17 +154,17 @@
         "label": "Red block · right position",
         "detail": "Place Blocks on Plates · matched object, starting position and camera view",
         "after": {
-          "src": "assets/videos/real/red-right/after.mp4",
-          "poster": "assets/posters/real/red-right/after.webp",
-          "duration": 17.6,
+          "src": "assets/videos/real-reviewed-v5-8fc783dd2d/red-right/after.mp4",
+          "poster": "assets/posters/real-reviewed-v5-8fc783dd2d/red-right/after.webp",
+          "duration": 16.43,
           "width": 1280,
           "height": 720,
           "fps": 23.98
         },
         "before": {
-          "src": "assets/videos/real/red-right/before.mp4",
-          "poster": "assets/posters/real/red-right/before.webp",
-          "duration": 26.07,
+          "src": "assets/videos/real-reviewed-v5-8fc783dd2d/red-right/before.mp4",
+          "poster": "assets/posters/real-reviewed-v5-8fc783dd2d/red-right/before.webp",
+          "duration": 22.36,
           "width": 1280,
           "height": 720,
           "fps": 23.98
