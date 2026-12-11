@@ -1,6 +1,6 @@
 {
   "source": "sec/4_experiments.tex",
-  "latency_scope": "Action Expert time per planning chunk, not end-to-end control latency",
+  "latency_scope": "Action generation per planning cycle, including routing and cache management; conditioning and environment stepping excluded",
   "policies": [
     {
       "id": "pi05",
