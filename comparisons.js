@@ -27,13 +27,13 @@
           if (this.videos.every((item) => item.ended)) {
             this.playButton.textContent = "Replay both";
             this.playButton.setAttribute("aria-pressed", "false");
-            this.status.textContent = "Both clips finished. Replay to compare again.";
+            this.setStatus();
           }
         });
         video.addEventListener("error", () => {
           if (!video.getAttribute("src")) return;
           this.pause();
-          this.status.textContent = "A video could not be loaded. Retry playback or choose another scene.";
+          this.setStatus("Video unavailable. Please try again.");
         });
       });
       this.playButton.addEventListener("click", () => {
@@ -57,13 +57,18 @@
       if (!root.requestFullscreen) fullScreen.hidden = true;
       else fullScreen.addEventListener("click", () => {
         const action = document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen();
-        action.catch(() => { this.status.textContent = "Full screen is unavailable in this browser."; });
+        action.catch(() => { this.setStatus("Full screen is unavailable."); });
       });
       document.addEventListener("visibilitychange", () => { if (document.hidden) this.pause(); });
       new IntersectionObserver(([entry]) => {
         if (!entry.isIntersecting && !root.matches(":fullscreen")) this.pause();
       }, {threshold: 0.02}).observe(root);
       this.updateClock();
+    }
+
+    setStatus(message = "") {
+      this.status.textContent = message;
+      this.status.hidden = !message;
     }
 
     duration(video) {
@@ -113,7 +118,7 @@
       this.loading = true;
       this.playButton.disabled = true;
       this.playButton.textContent = "Loading…";
-      this.status.textContent = "Loading both clips…";
+      this.setStatus("Loading videos…");
       try {
         await Promise.all(this.videos.map((video) => this.ready(video)));
         if (generation !== this.generation) return;
@@ -127,11 +132,11 @@
         }
         this.playButton.textContent = "Pause both";
         this.playButton.setAttribute("aria-pressed", "true");
-        this.status.textContent = "Playing together at 1×. A finished clip holds its final frame.";
+        this.setStatus();
       } catch {
         if (generation !== this.generation) return;
         this.pause();
-        this.status.textContent = "Playback could not start. Press Play both to retry.";
+        this.setStatus("Playback unavailable. Please try again.");
       } finally {
         if (generation === this.generation) {
           this.loading = false;
@@ -141,7 +146,6 @@
     }
 
     pause() {
-      const wasActive = this.loading || this.videos.some((video) => !video.paused);
       if (this.loading) {
         this.generation += 1;
         this.loading = false;
@@ -150,7 +154,7 @@
       this.videos.forEach((video) => video.pause());
       this.playButton.textContent = this.videos.every((video) => video.ended) ? "Replay both" : "Play both";
       this.playButton.setAttribute("aria-pressed", "false");
-      if (wasActive) this.status.textContent = "Paused. Resume both clips or restart from the beginning.";
+      this.setStatus();
     }
 
     setPair(pair, prefix = "") {
@@ -170,7 +174,7 @@
         video.load();
       });
       this.playButton.disabled = false;
-      this.status.textContent = "Start both clips together. The shorter clip holds its final frame.";
+      this.setStatus();
       this.updateClock(0);
     }
   }
@@ -181,7 +185,7 @@
   const policySelect = document.querySelector("#simulation-policy-select");
   const taskSelect = document.querySelector("#simulation-task-select");
 
-  fetch("assets/comparisons.json?v=task-level-20261211").then((response) => {
+  fetch("assets/comparisons.json?v=formal-copy-20261211").then((response) => {
     if (!response.ok) throw new Error("Comparison catalog unavailable");
     return response.json();
   }).then((catalog) => {
@@ -212,7 +216,7 @@
     updateSimulation();
   }).catch(() => {
     [real, simulation].forEach((player) => {
-      player.status.textContent = "The default pair is available. Reload to browse the full comparison catalog.";
+      player.setStatus("Could not load more videos. Please refresh.");
     });
   });
 })();

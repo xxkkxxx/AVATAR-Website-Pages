@@ -100,7 +100,7 @@ function renderResults() {
   $("#ablation-body").innerHTML = rowsHTML(selected.benchmarks[benchmark].ablation);
   $("#results-caption").textContent = `${benchmarkName} · ${selected.label}`;
   $("#ablation-caption").textContent = `${benchmarkName} · ${selected.label} · component ablations`;
-  $("#benchmark-note").textContent = benchmark === "libero" ? "LIBERO reports the unweighted mean over its four official suites." : "RoboTwin 2.0 reports mean task success over clean and randomized conditions.";
+  $("#benchmark-note").textContent = benchmark === "libero" ? "Average success across the four LIBERO suites." : "Average success across clean and randomized RoboTwin 2.0 settings.";
   $("#latency-chart").innerHTML = rows.map((row) => `<div class="chart-row${row.id === "avatar" ? " ours" : ""}"><span>${escapeHTML(row.label)}</span><div class="bar-track"><div class="bar-fill" style="--bar:${(100 * row.latency / dense.latency).toFixed(2)}%"></div></div><span class="chart-value">${row.latency.toFixed(1)} ms</span></div>`).join("");
   $("#latency-chart").setAttribute("aria-label", `${benchmarkName}, ${selected.label}. ` + rows.map((row) => `${row.label}: ${row.latency.toFixed(1)} milliseconds`).join(". "));
 }
@@ -111,7 +111,7 @@ $$("#benchmark-controls button").forEach((button) => button.addEventListener("cl
 }));
 $("#policy-select").addEventListener("change", (event) => { policy = event.target.value; renderResults(); });
 fetch("assets/results.json").then((response) => { if (!response.ok) throw new Error("Results unavailable"); return response.json(); }).then((data) => { results = data; renderResults(); }).catch(() => {
-  $("#data-status").textContent = "The default LIBERO results are shown. Additional benchmark data could not be loaded; please reload the page.";
+  $("#data-status").textContent = "Additional results are unavailable. Please refresh.";
   $("#policy-select").disabled = true;
   $$("#benchmark-controls button").forEach((button) => { button.disabled = true; });
   $("#results .ablation-details").hidden = true;
