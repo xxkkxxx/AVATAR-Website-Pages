@@ -61,3 +61,23 @@ html{scroll-padding-top:84px}.section{scroll-margin-top:0}/* Hardware setup and 
 @media(max-width:650px){.comparison-controls{flex-direction:column;gap:12px}.comparison-controls label{width:100%;justify-content:space-between}.comparison-controls label .select-wrap{min-width:0;flex:1;max-width:290px}.comparison-controls select{min-width:0;width:100%;font-size:14px}.comparison-controls>p{text-align:left;max-width:none}.comparison-player{padding:15px;border-radius:12px}.pair-toolbar{gap:16px;margin-bottom:18px}.pair-actions{gap:7px}.pair-actions button{font-size:14px;padding-inline:11px}.pair-actions .pair-play{min-width:105px}.pair-grid{gap:12px}#real-comparison .pair-grid{grid-template-columns:1fr}.pair-heading{padding:11px 12px}.pair-heading strong{font-size:15px}.pair-heading>span{font-size:14px}.pair-progress{gap:12px;margin-top:15px}.pair-status{font-size:14px}.pair-time{font-size:14px;min-width:78px}.simulation-section .pair-heading{padding:10px}.simulation-section .pair-heading strong{font-size:14px}.simulation-section .pair-heading>span{font-size:14px}.pair-end{font-size:14px;padding:3px 7px;right:7px;bottom:7px}.comparison-player:fullscreen{padding:15px}.comparison-player:fullscreen .pair-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 
 .pair-status[hidden]{display:none}
+
+/* All comparison groups remain visible; each card controls its own video pair. */
+.comparison-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.comparison-gallery .comparison-player{padding:18px;min-width:0}
+.comparison-gallery .pair-toolbar{flex-direction:column;align-items:stretch;gap:14px;margin-bottom:16px}
+.comparison-gallery .pair-title{font-size:19px;line-height:1.5;font-weight:600;margin:0;letter-spacing:-.25px}
+.comparison-gallery .pair-actions{width:100%;gap:8px}
+.comparison-gallery .pair-actions button{padding-inline:12px;min-height:42px}
+.comparison-gallery .pair-grid{gap:12px}
+.comparison-gallery .pair-heading{padding:10px 12px}
+.comparison-gallery .pair-heading strong{font-size:14px}
+.comparison-gallery .pair-progress{margin-top:16px;gap:12px}
+.comparison-gallery .pair-time{font-size:14px;min-width:78px}
+.model-group-title{font-size:30px;font-weight:600;line-height:1.4;letter-spacing:-.7px;margin-bottom:23px}
+.simulation-model-group+.simulation-model-group{margin-top:58px;padding-top:44px;border-top:1px solid var(--line)}
+.comparison-gallery .comparison-player:fullscreen{padding:25px}
+.comparison-gallery .comparison-player:fullscreen .pair-toolbar{flex-direction:row;align-items:center}
+.comparison-gallery .comparison-player:fullscreen .pair-actions{width:auto}
+@media(max-width:950px){.comparison-gallery{grid-template-columns:1fr}.comparison-gallery .pair-toolbar{flex-direction:row;align-items:center}.comparison-gallery .pair-actions{width:auto}.comparison-gallery .pair-grid{gap:18px}}
+@media(max-width:650px){.comparison-gallery{gap:22px}.comparison-gallery .comparison-player{padding:14px}.comparison-gallery .pair-toolbar{flex-direction:column;align-items:stretch;gap:12px}.comparison-gallery .pair-title{font-size:17px}.comparison-gallery .pair-actions{width:100%;gap:7px}.comparison-gallery .pair-actions button{padding-inline:10px}.comparison-gallery .pair-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.comparison-gallery .pair-heading{padding:10px 9px}.comparison-gallery .pair-heading strong{font-size:14px}.model-group-title{font-size:27px;margin-bottom:18px}.simulation-model-group+.simulation-model-group{margin-top:40px;padding-top:32px}.comparison-gallery .comparison-player:fullscreen .pair-toolbar{flex-direction:column;align-items:stretch}.comparison-gallery .comparison-player:fullscreen .pair-actions{width:100%}}
