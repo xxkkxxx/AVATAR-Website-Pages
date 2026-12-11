@@ -176,17 +176,43 @@
   }
 
   const real = new PairPlayer(document.querySelector("#real-comparison"));
+  const simulation = new PairPlayer(document.querySelector("#simulation-comparison"));
   const sceneSelect = document.querySelector("#real-scene-select");
+  const policySelect = document.querySelector("#simulation-policy-select");
+  const taskSelect = document.querySelector("#simulation-task-select");
 
-  fetch("assets/comparisons.json?v=real-only-20261211").then((response) => {
+  fetch("assets/comparisons.json?v=task-level-20261211").then((response) => {
     if (!response.ok) throw new Error("Comparison catalog unavailable");
     return response.json();
   }).then((catalog) => {
     sceneSelect.replaceChildren(...catalog.real.pairs.map((pair) => new Option(pair.label, pair.id)));
     sceneSelect.disabled = false;
     sceneSelect.addEventListener("change", () => real.setPair(catalog.real.pairs.find((pair) => pair.id === sceneSelect.value)));
+    policySelect.replaceChildren(...catalog.simulation.models.map((model) => new Option(model.label, model.id)));
+    taskSelect.replaceChildren();
+    const suites = new Map();
+    catalog.simulation.tasks.forEach((task) => {
+      if (!suites.has(task.suite)) {
+        const group = document.createElement("optgroup");
+        group.label = task.suite;
+        suites.set(task.suite, group);
+        taskSelect.append(group);
+      }
+      suites.get(task.suite).append(new Option(task.label, task.id));
+    });
+    const updateSimulation = () => {
+      const model = catalog.simulation.models.find((item) => item.id === policySelect.value);
+      simulation.setPair(model.pairs.find((pair) => pair.id === taskSelect.value), `${model.label} · `);
+    };
+    policySelect.disabled = false;
+    taskSelect.disabled = false;
+    policySelect.addEventListener("change", updateSimulation);
+    taskSelect.addEventListener("change", updateSimulation);
     real.setPair(catalog.real.pairs[0]);
+    updateSimulation();
   }).catch(() => {
-    real.status.textContent = "The default pair is available. Reload to browse the real-robot scenes.";
+    [real, simulation].forEach((player) => {
+      player.status.textContent = "The default pair is available. Reload to browse the full comparison catalog.";
+    });
   });
 })();

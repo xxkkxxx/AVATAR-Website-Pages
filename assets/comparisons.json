@@ -171,5 +171,709 @@
         }
       }
     ]
+  },
+  "simulation": {
+    "models": [
+      {
+        "id": "pi05",
+        "label": "π₀.₅",
+        "pairs": [
+          {
+            "id": "libero_spatial_task0",
+            "label": "LIBERO-Spatial · Task 0",
+            "detail": "π₀.₅ · matched task initialization",
+            "after": {
+              "src": "assets/videos/simulation-task-level/pi05/libero_spatial_task0/after.mp4",
+              "poster": "assets/posters/simulation-task-level/pi05/libero_spatial_task0/after.webp",
+              "duration": 7.0,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            },
+            "before": {
+              "src": "assets/videos/simulation-task-level/pi05/libero_spatial_task0/before.mp4",
+              "poster": "assets/posters/simulation-task-level/pi05/libero_spatial_task0/before.webp",
+              "duration": 7.0,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            }
+          },
+          {
+            "id": "libero_spatial_task1",
+            "label": "LIBERO-Spatial · Task 1",
+            "detail": "π₀.₅ · matched task initialization",
+            "after": {
+              "src": "assets/videos/simulation-task-level/pi05/libero_spatial_task1/after.mp4",
+              "poster": "assets/posters/simulation-task-level/pi05/libero_spatial_task1/after.webp",
+              "duration": 9.4,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            },
+            "before": {
+              "src": "assets/videos/simulation-task-level/pi05/libero_spatial_task1/before.mp4",
+              "poster": "assets/posters/simulation-task-level/pi05/libero_spatial_task1/before.webp",
+              "duration": 9.4,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            }
+          },
+          {
+            "id": "libero_spatial_task2",
+            "label": "LIBERO-Spatial · Task 2",
+            "detail": "π₀.₅ · matched task initialization",
+            "after": {
+              "src": "assets/videos/simulation-task-level/pi05/libero_spatial_task2/after.mp4",
+              "poster": "assets/posters/simulation-task-level/pi05/libero_spatial_task2/after.webp",
+              "duration": 8.93,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            },
+            "before": {
+              "src": "assets/videos/simulation-task-level/pi05/libero_spatial_task2/before.mp4",
+              "poster": "assets/posters/simulation-task-level/pi05/libero_spatial_task2/before.webp",
+              "duration": 8.93,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            }
+          },
+          {
+            "id": "libero_object_task0",
+            "label": "LIBERO-Object · Task 0",
+            "detail": "π₀.₅ · matched task initialization",
+            "after": {
+              "src": "assets/videos/simulation-task-level/pi05/libero_object_task0/after.mp4",
+              "poster": "assets/posters/simulation-task-level/pi05/libero_object_task0/after.webp",
+              "duration": 10.33,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            },
+            "before": {
+              "src": "assets/videos/simulation-task-level/pi05/libero_object_task0/before.mp4",
+              "poster": "assets/posters/simulation-task-level/pi05/libero_object_task0/before.webp",
+              "duration": 10.33,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            }
+          },
+          {
+            "id": "libero_object_task1",
+            "label": "LIBERO-Object · Task 1",
+            "detail": "π₀.₅ · matched task initialization",
+            "after": {
+              "src": "assets/videos/simulation-task-level/pi05/libero_object_task1/after.mp4",
+              "poster": "assets/posters/simulation-task-level/pi05/libero_object_task1/after.webp",
+              "duration": 10.23,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            },
+            "before": {
+              "src": "assets/videos/simulation-task-level/pi05/libero_object_task1/before.mp4",
+              "poster": "assets/posters/simulation-task-level/pi05/libero_object_task1/before.webp",
+              "duration": 10.23,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            }
+          },
+          {
+            "id": "libero_object_task2",
+            "label": "LIBERO-Object · Task 2",
+            "detail": "π₀.₅ · matched task initialization",
+            "after": {
+              "src": "assets/videos/simulation-task-level/pi05/libero_object_task2/after.mp4",
+              "poster": "assets/posters/simulation-task-level/pi05/libero_object_task2/after.webp",
+              "duration": 10.53,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            },
+            "before": {
+              "src": "assets/videos/simulation-task-level/pi05/libero_object_task2/before.mp4",
+              "poster": "assets/posters/simulation-task-level/pi05/libero_object_task2/before.webp",
+              "duration": 10.53,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            }
+          },
+          {
+            "id": "libero_goal_task0",
+            "label": "LIBERO-Goal · Task 0",
+            "detail": "π₀.₅ · matched task initialization",
+            "after": {
+              "src": "assets/videos/simulation-task-level/pi05/libero_goal_task0/after.mp4",
+              "poster": "assets/posters/simulation-task-level/pi05/libero_goal_task0/after.webp",
+              "duration": 9.6,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            },
+            "before": {
+              "src": "assets/videos/simulation-task-level/pi05/libero_goal_task0/before.mp4",
+              "poster": "assets/posters/simulation-task-level/pi05/libero_goal_task0/before.webp",
+              "duration": 9.6,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            }
+          },
+          {
+            "id": "libero_goal_task1",
+            "label": "LIBERO-Goal · Task 1",
+            "detail": "π₀.₅ · matched task initialization",
+            "after": {
+              "src": "assets/videos/simulation-task-level/pi05/libero_goal_task1/after.mp4",
+              "poster": "assets/posters/simulation-task-level/pi05/libero_goal_task1/after.webp",
+              "duration": 7.47,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            },
+            "before": {
+              "src": "assets/videos/simulation-task-level/pi05/libero_goal_task1/before.mp4",
+              "poster": "assets/posters/simulation-task-level/pi05/libero_goal_task1/before.webp",
+              "duration": 7.47,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            }
+          },
+          {
+            "id": "libero_10_task0",
+            "label": "LIBERO-Long · Task 0",
+            "detail": "π₀.₅ · matched task initialization",
+            "after": {
+              "src": "assets/videos/simulation-task-level/pi05/libero_10_task0/after.mp4",
+              "poster": "assets/posters/simulation-task-level/pi05/libero_10_task0/after.webp",
+              "duration": 18.97,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            },
+            "before": {
+              "src": "assets/videos/simulation-task-level/pi05/libero_10_task0/before.mp4",
+              "poster": "assets/posters/simulation-task-level/pi05/libero_10_task0/before.webp",
+              "duration": 18.97,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            }
+          },
+          {
+            "id": "libero_10_task1",
+            "label": "LIBERO-Long · Task 1",
+            "detail": "π₀.₅ · matched task initialization",
+            "after": {
+              "src": "assets/videos/simulation-task-level/pi05/libero_10_task1/after.mp4",
+              "poster": "assets/posters/simulation-task-level/pi05/libero_10_task1/after.webp",
+              "duration": 18.47,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            },
+            "before": {
+              "src": "assets/videos/simulation-task-level/pi05/libero_10_task1/before.mp4",
+              "poster": "assets/posters/simulation-task-level/pi05/libero_10_task1/before.webp",
+              "duration": 18.47,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            }
+          }
+        ]
+      },
+      {
+        "id": "fastwam",
+        "label": "FastWAM",
+        "pairs": [
+          {
+            "id": "libero_spatial_task0",
+            "label": "LIBERO-Spatial · Task 0",
+            "detail": "FastWAM · matched task initialization",
+            "after": {
+              "src": "assets/videos/simulation-task-level/fastwam/libero_spatial_task0/after.mp4",
+              "poster": "assets/posters/simulation-task-level/fastwam/libero_spatial_task0/after.webp",
+              "duration": 9.53,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            },
+            "before": {
+              "src": "assets/videos/simulation-task-level/fastwam/libero_spatial_task0/before.mp4",
+              "poster": "assets/posters/simulation-task-level/fastwam/libero_spatial_task0/before.webp",
+              "duration": 9.53,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            }
+          },
+          {
+            "id": "libero_spatial_task1",
+            "label": "LIBERO-Spatial · Task 1",
+            "detail": "FastWAM · matched task initialization",
+            "after": {
+              "src": "assets/videos/simulation-task-level/fastwam/libero_spatial_task1/after.mp4",
+              "poster": "assets/posters/simulation-task-level/fastwam/libero_spatial_task1/after.webp",
+              "duration": 10.87,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            },
+            "before": {
+              "src": "assets/videos/simulation-task-level/fastwam/libero_spatial_task1/before.mp4",
+              "poster": "assets/posters/simulation-task-level/fastwam/libero_spatial_task1/before.webp",
+              "duration": 10.87,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            }
+          },
+          {
+            "id": "libero_spatial_task2",
+            "label": "LIBERO-Spatial · Task 2",
+            "detail": "FastWAM · matched task initialization",
+            "after": {
+              "src": "assets/videos/simulation-task-level/fastwam/libero_spatial_task2/after.mp4",
+              "poster": "assets/posters/simulation-task-level/fastwam/libero_spatial_task2/after.webp",
+              "duration": 9.77,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            },
+            "before": {
+              "src": "assets/videos/simulation-task-level/fastwam/libero_spatial_task2/before.mp4",
+              "poster": "assets/posters/simulation-task-level/fastwam/libero_spatial_task2/before.webp",
+              "duration": 9.77,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            }
+          },
+          {
+            "id": "libero_object_task0",
+            "label": "LIBERO-Object · Task 0",
+            "detail": "FastWAM · matched task initialization",
+            "after": {
+              "src": "assets/videos/simulation-task-level/fastwam/libero_object_task0/after.mp4",
+              "poster": "assets/posters/simulation-task-level/fastwam/libero_object_task0/after.webp",
+              "duration": 14.33,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            },
+            "before": {
+              "src": "assets/videos/simulation-task-level/fastwam/libero_object_task0/before.mp4",
+              "poster": "assets/posters/simulation-task-level/fastwam/libero_object_task0/before.webp",
+              "duration": 14.33,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            }
+          },
+          {
+            "id": "libero_object_task1",
+            "label": "LIBERO-Object · Task 1",
+            "detail": "FastWAM · matched task initialization",
+            "after": {
+              "src": "assets/videos/simulation-task-level/fastwam/libero_object_task1/after.mp4",
+              "poster": "assets/posters/simulation-task-level/fastwam/libero_object_task1/after.webp",
+              "duration": 11.77,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            },
+            "before": {
+              "src": "assets/videos/simulation-task-level/fastwam/libero_object_task1/before.mp4",
+              "poster": "assets/posters/simulation-task-level/fastwam/libero_object_task1/before.webp",
+              "duration": 11.77,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            }
+          },
+          {
+            "id": "libero_object_task2",
+            "label": "LIBERO-Object · Task 2",
+            "detail": "FastWAM · matched task initialization",
+            "after": {
+              "src": "assets/videos/simulation-task-level/fastwam/libero_object_task2/after.mp4",
+              "poster": "assets/posters/simulation-task-level/fastwam/libero_object_task2/after.webp",
+              "duration": 11.33,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            },
+            "before": {
+              "src": "assets/videos/simulation-task-level/fastwam/libero_object_task2/before.mp4",
+              "poster": "assets/posters/simulation-task-level/fastwam/libero_object_task2/before.webp",
+              "duration": 11.33,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            }
+          },
+          {
+            "id": "libero_goal_task0",
+            "label": "LIBERO-Goal · Task 0",
+            "detail": "FastWAM · matched task initialization",
+            "after": {
+              "src": "assets/videos/simulation-task-level/fastwam/libero_goal_task0/after.mp4",
+              "poster": "assets/posters/simulation-task-level/fastwam/libero_goal_task0/after.webp",
+              "duration": 12.2,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            },
+            "before": {
+              "src": "assets/videos/simulation-task-level/fastwam/libero_goal_task0/before.mp4",
+              "poster": "assets/posters/simulation-task-level/fastwam/libero_goal_task0/before.webp",
+              "duration": 12.2,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            }
+          },
+          {
+            "id": "libero_goal_task1",
+            "label": "LIBERO-Goal · Task 1",
+            "detail": "FastWAM · matched task initialization",
+            "after": {
+              "src": "assets/videos/simulation-task-level/fastwam/libero_goal_task1/after.mp4",
+              "poster": "assets/posters/simulation-task-level/fastwam/libero_goal_task1/after.webp",
+              "duration": 8.73,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            },
+            "before": {
+              "src": "assets/videos/simulation-task-level/fastwam/libero_goal_task1/before.mp4",
+              "poster": "assets/posters/simulation-task-level/fastwam/libero_goal_task1/before.webp",
+              "duration": 8.73,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            }
+          },
+          {
+            "id": "libero_10_task0",
+            "label": "LIBERO-Long · Task 0",
+            "detail": "FastWAM · matched task initialization",
+            "after": {
+              "src": "assets/videos/simulation-task-level/fastwam/libero_10_task0/after.mp4",
+              "poster": "assets/posters/simulation-task-level/fastwam/libero_10_task0/after.webp",
+              "duration": 32.1,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            },
+            "before": {
+              "src": "assets/videos/simulation-task-level/fastwam/libero_10_task0/before.mp4",
+              "poster": "assets/posters/simulation-task-level/fastwam/libero_10_task0/before.webp",
+              "duration": 32.1,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            }
+          },
+          {
+            "id": "libero_10_task1",
+            "label": "LIBERO-Long · Task 1",
+            "detail": "FastWAM · matched task initialization",
+            "after": {
+              "src": "assets/videos/simulation-task-level/fastwam/libero_10_task1/after.mp4",
+              "poster": "assets/posters/simulation-task-level/fastwam/libero_10_task1/after.webp",
+              "duration": 21.77,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            },
+            "before": {
+              "src": "assets/videos/simulation-task-level/fastwam/libero_10_task1/before.mp4",
+              "poster": "assets/posters/simulation-task-level/fastwam/libero_10_task1/before.webp",
+              "duration": 21.77,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            }
+          }
+        ]
+      },
+      {
+        "id": "imagewam",
+        "label": "ImageWAM",
+        "pairs": [
+          {
+            "id": "libero_spatial_task0",
+            "label": "LIBERO-Spatial · Task 0",
+            "detail": "ImageWAM · matched task initialization",
+            "after": {
+              "src": "assets/videos/simulation-task-level/imagewam/libero_spatial_task0/after.mp4",
+              "poster": "assets/posters/simulation-task-level/imagewam/libero_spatial_task0/after.webp",
+              "duration": 8.2,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            },
+            "before": {
+              "src": "assets/videos/simulation-task-level/imagewam/libero_spatial_task0/before.mp4",
+              "poster": "assets/posters/simulation-task-level/imagewam/libero_spatial_task0/before.webp",
+              "duration": 8.2,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            }
+          },
+          {
+            "id": "libero_spatial_task1",
+            "label": "LIBERO-Spatial · Task 1",
+            "detail": "ImageWAM · matched task initialization",
+            "after": {
+              "src": "assets/videos/simulation-task-level/imagewam/libero_spatial_task1/after.mp4",
+              "poster": "assets/posters/simulation-task-level/imagewam/libero_spatial_task1/after.webp",
+              "duration": 10.77,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            },
+            "before": {
+              "src": "assets/videos/simulation-task-level/imagewam/libero_spatial_task1/before.mp4",
+              "poster": "assets/posters/simulation-task-level/imagewam/libero_spatial_task1/before.webp",
+              "duration": 10.77,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            }
+          },
+          {
+            "id": "libero_spatial_task2",
+            "label": "LIBERO-Spatial · Task 2",
+            "detail": "ImageWAM · matched task initialization",
+            "after": {
+              "src": "assets/videos/simulation-task-level/imagewam/libero_spatial_task2/after.mp4",
+              "poster": "assets/posters/simulation-task-level/imagewam/libero_spatial_task2/after.webp",
+              "duration": 9.2,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            },
+            "before": {
+              "src": "assets/videos/simulation-task-level/imagewam/libero_spatial_task2/before.mp4",
+              "poster": "assets/posters/simulation-task-level/imagewam/libero_spatial_task2/before.webp",
+              "duration": 9.2,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            }
+          },
+          {
+            "id": "libero_object_task0",
+            "label": "LIBERO-Object · Task 0",
+            "detail": "ImageWAM · matched task initialization",
+            "after": {
+              "src": "assets/videos/simulation-task-level/imagewam/libero_object_task0/after.mp4",
+              "poster": "assets/posters/simulation-task-level/imagewam/libero_object_task0/after.webp",
+              "duration": 12.03,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            },
+            "before": {
+              "src": "assets/videos/simulation-task-level/imagewam/libero_object_task0/before.mp4",
+              "poster": "assets/posters/simulation-task-level/imagewam/libero_object_task0/before.webp",
+              "duration": 12.03,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            }
+          },
+          {
+            "id": "libero_object_task1",
+            "label": "LIBERO-Object · Task 1",
+            "detail": "ImageWAM · matched task initialization",
+            "after": {
+              "src": "assets/videos/simulation-task-level/imagewam/libero_object_task1/after.mp4",
+              "poster": "assets/posters/simulation-task-level/imagewam/libero_object_task1/after.webp",
+              "duration": 11.7,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            },
+            "before": {
+              "src": "assets/videos/simulation-task-level/imagewam/libero_object_task1/before.mp4",
+              "poster": "assets/posters/simulation-task-level/imagewam/libero_object_task1/before.webp",
+              "duration": 11.7,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            }
+          },
+          {
+            "id": "libero_object_task2",
+            "label": "LIBERO-Object · Task 2",
+            "detail": "ImageWAM · matched task initialization",
+            "after": {
+              "src": "assets/videos/simulation-task-level/imagewam/libero_object_task2/after.mp4",
+              "poster": "assets/posters/simulation-task-level/imagewam/libero_object_task2/after.webp",
+              "duration": 13.23,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            },
+            "before": {
+              "src": "assets/videos/simulation-task-level/imagewam/libero_object_task2/before.mp4",
+              "poster": "assets/posters/simulation-task-level/imagewam/libero_object_task2/before.webp",
+              "duration": 13.23,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            }
+          },
+          {
+            "id": "libero_goal_task0",
+            "label": "LIBERO-Goal · Task 0",
+            "detail": "ImageWAM · matched task initialization",
+            "after": {
+              "src": "assets/videos/simulation-task-level/imagewam/libero_goal_task0/after.mp4",
+              "poster": "assets/posters/simulation-task-level/imagewam/libero_goal_task0/after.webp",
+              "duration": 10.97,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            },
+            "before": {
+              "src": "assets/videos/simulation-task-level/imagewam/libero_goal_task0/before.mp4",
+              "poster": "assets/posters/simulation-task-level/imagewam/libero_goal_task0/before.webp",
+              "duration": 10.97,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            }
+          },
+          {
+            "id": "libero_goal_task1",
+            "label": "LIBERO-Goal · Task 1",
+            "detail": "ImageWAM · matched task initialization",
+            "after": {
+              "src": "assets/videos/simulation-task-level/imagewam/libero_goal_task1/after.mp4",
+              "poster": "assets/posters/simulation-task-level/imagewam/libero_goal_task1/after.webp",
+              "duration": 8.37,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            },
+            "before": {
+              "src": "assets/videos/simulation-task-level/imagewam/libero_goal_task1/before.mp4",
+              "poster": "assets/posters/simulation-task-level/imagewam/libero_goal_task1/before.webp",
+              "duration": 8.37,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            }
+          },
+          {
+            "id": "libero_10_task0",
+            "label": "LIBERO-Long · Task 0",
+            "detail": "ImageWAM · matched task initialization",
+            "after": {
+              "src": "assets/videos/simulation-task-level/imagewam/libero_10_task0/after.mp4",
+              "poster": "assets/posters/simulation-task-level/imagewam/libero_10_task0/after.webp",
+              "duration": 22.83,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            },
+            "before": {
+              "src": "assets/videos/simulation-task-level/imagewam/libero_10_task0/before.mp4",
+              "poster": "assets/posters/simulation-task-level/imagewam/libero_10_task0/before.webp",
+              "duration": 22.83,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            }
+          },
+          {
+            "id": "libero_10_task1",
+            "label": "LIBERO-Long · Task 1",
+            "detail": "ImageWAM · matched task initialization",
+            "after": {
+              "src": "assets/videos/simulation-task-level/imagewam/libero_10_task1/after.mp4",
+              "poster": "assets/posters/simulation-task-level/imagewam/libero_10_task1/after.webp",
+              "duration": 22.47,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            },
+            "before": {
+              "src": "assets/videos/simulation-task-level/imagewam/libero_10_task1/before.mp4",
+              "poster": "assets/posters/simulation-task-level/imagewam/libero_10_task1/before.webp",
+              "duration": 22.47,
+              "width": 316,
+              "height": 316,
+              "fps": 30.0
+            }
+          }
+        ]
+      }
+    ],
+    "tasks": [
+      {
+        "id": "libero_spatial_task0",
+        "suite": "LIBERO-Spatial",
+        "label": "LIBERO-Spatial · Task 0"
+      },
+      {
+        "id": "libero_spatial_task1",
+        "suite": "LIBERO-Spatial",
+        "label": "LIBERO-Spatial · Task 1"
+      },
+      {
+        "id": "libero_spatial_task2",
+        "suite": "LIBERO-Spatial",
+        "label": "LIBERO-Spatial · Task 2"
+      },
+      {
+        "id": "libero_object_task0",
+        "suite": "LIBERO-Object",
+        "label": "LIBERO-Object · Task 0"
+      },
+      {
+        "id": "libero_object_task1",
+        "suite": "LIBERO-Object",
+        "label": "LIBERO-Object · Task 1"
+      },
+      {
+        "id": "libero_object_task2",
+        "suite": "LIBERO-Object",
+        "label": "LIBERO-Object · Task 2"
+      },
+      {
+        "id": "libero_goal_task0",
+        "suite": "LIBERO-Goal",
+        "label": "LIBERO-Goal · Task 0"
+      },
+      {
+        "id": "libero_goal_task1",
+        "suite": "LIBERO-Goal",
+        "label": "LIBERO-Goal · Task 1"
+      },
+      {
+        "id": "libero_10_task0",
+        "suite": "LIBERO-Long",
+        "label": "LIBERO-Long · Task 0"
+      },
+      {
+        "id": "libero_10_task1",
+        "suite": "LIBERO-Long",
+        "label": "LIBERO-Long · Task 1"
+      }
+    ]
   }
 }

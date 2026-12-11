@@ -12,16 +12,16 @@
   <link rel="canonical" href="https://xxkkxxx.github.io/AVATAR-Website-Pages/">
   <title>AVATAR · Adaptive Flow-Based Action Policies</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=real-only-20261211">
-  <script src="app.js?v=real-only-20261211" defer></script>
-  <script src="comparisons.js?v=real-only-20261211" defer></script>
+  <link rel="stylesheet" href="style.css?v=task-level-20261211">
+  <script src="app.js?v=task-level-20261211" defer></script>
+  <script src="comparisons.js?v=task-level-20261211" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="brand" href="#top" aria-label="AVATAR home"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 5v18h20M4 17l7-8 6 5 7-10"/><circle cx="11" cy="9" r="2"/><circle cx="17" cy="14" r="2"/></svg>AVATAR<span>.</span></a>
     <nav id="site-nav" aria-label="Main navigation">
-      <a href="#overview">Overview</a><a href="#method">Method</a><a href="#demonstrations">Real robot</a><a href="#results">Results</a><a href="#analysis">Analysis</a>
+      <a href="#overview">Overview</a><a href="#method">Method</a><a href="#demonstrations">Real robot</a><a href="#simulation">Simulation</a><a href="#results">Results</a><a href="#analysis">Analysis</a>
     </nav>
     <div class="nav-controls"><button class="theme-toggle icon-button" aria-label="Switch to dark theme" title="Switch color theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13A8.6 8.6 0 0 1 11 3.5 8.6 8.6 0 1 0 20.5 13Z"/></svg></button><button id="menu-toggle" class="icon-button menu-toggle" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false"><span></span><span></span></button></div>
   </header>
@@ -91,6 +91,17 @@
       </div>
     </section>
 
+    <section class="section wrap simulation-section" id="simulation">
+      <div class="section-heading reveal"><p class="eyebrow">LIBERO DEMONSTRATIONS</p><h2>Fewer evaluations.<br>The same manipulation tasks.</h2><p>Explore 30 paired rollouts across three policies and all four LIBERO suites.</p></div>
+      <div class="comparison-controls simulation-controls reveal"><label for="simulation-policy-select">Policy <span class="select-wrap"><select id="simulation-policy-select" disabled><option value="pi05">π₀.₅</option></select></span></label><label for="simulation-task-select">Task <span class="select-wrap"><select id="simulation-task-select" disabled><option value="libero_spatial_task0">LIBERO-Spatial · Task 0</option></select></span></label></div>
+<div id="simulation-comparison" class="comparison-player reveal" data-comparison="simulation" aria-describedby="simulation-media-note">
+          <div class="pair-toolbar"><div class="pair-identity"><p class="pair-kicker">PAIRED DEMONSTRATION</p><h3 class="pair-title">π₀.₅ · LIBERO-Spatial · Task 0</h3></div><div class="pair-actions"><button class="pair-play" type="button">Play both</button><button class="pair-restart" type="button">Restart</button><button class="pair-fullscreen" type="button">Full screen</button></div></div>
+          <div class="pair-grid"><article class="pair-card after"><div class="pair-heading"><strong>After acceleration</strong><span>2 fresh evaluations / chunk</span></div><div class="pair-stage"><video class="pair-video" data-side="after" data-duration="7.0" src="assets/videos/simulation-task-level/pi05/libero_spatial_task0/after.mp4" poster="assets/posters/simulation-task-level/pi05/libero_spatial_task0/after.webp" controls muted playsinline preload="none" aria-label="After acceleration: π₀.₅ · LIBERO-Spatial · Task 0"></video><span class="pair-end" hidden>Finished</span></div></article><article class="pair-card before"><div class="pair-heading"><strong>Before acceleration</strong><span>10 fresh evaluations / chunk</span></div><div class="pair-stage"><video class="pair-video" data-side="before" data-duration="7.0" src="assets/videos/simulation-task-level/pi05/libero_spatial_task0/before.mp4" poster="assets/posters/simulation-task-level/pi05/libero_spatial_task0/before.webp" controls muted playsinline preload="none" aria-label="Before acceleration: π₀.₅ · LIBERO-Spatial · Task 0"></video><span class="pair-end" hidden>Finished</span></div></article></div>
+          <div class="pair-progress"><input class="pair-seek" type="range" min="0" max="7.0" step="0.05" value="0" aria-label="Seek simulation comparison"><span class="pair-time">0:00</span></div><p class="pair-status" role="status">Start both clips together. The shorter clip holds its final frame.</p>
+        </div>
+      <p id="simulation-media-note" class="media-note">Each pair uses the same policy and matched task initialization. Playback preserves the timing and final-frame holds of the supplied comparison sequences. These are selected qualitative examples; quantitative results are reported separately below.</p>
+    </section>
+
     <section class="section wrap" id="results">
       <div class="section-heading reveal"><p class="eyebrow">QUANTITATIVE EVALUATION</p><h2>Less waiting.<br>Comparable task success.</h2><p>Matched comparisons across VLA and world-action policies.</p></div>
       <div class="results-controls reveal"><div class="segmented" id="benchmark-controls" aria-label="Benchmark"><button data-benchmark="libero" class="selected" aria-pressed="true">LIBERO</button><button data-benchmark="robotwin" aria-pressed="false">RoboTwin 2.0</button></div><label class="policy-control" for="policy-select">Policy <span class="select-wrap"><select id="policy-select"><option value="pi05">π0.5</option><option value="fastwam">FastWAM</option><option value="imagewam">ImageWAM</option></select></span></label></div>
@@ -116,6 +127,6 @@
   </main>
   <footer class="footer wrap"><a class="brand" href="#top">AVATAR<span>.</span></a><p>Compute where motion needs it.</p><a href="assets/documents/avatar-paper.pdf" target="_blank" rel="noopener">Paper with appendix</a></footer>
   <dialog id="figure-dialog" aria-label="Expanded paper figure"><button id="close-figure" class="dialog-close" aria-label="Close expanded figure">Close</button><img id="expanded-figure" alt=""></dialog>
-  <noscript><p class="noscript-message wrap">The paper, figures, results and the default real-robot video pair are available without JavaScript. Enable JavaScript to switch real-robot scenes or control both videos together.</p></noscript>
+  <noscript><p class="noscript-message wrap">The paper, figures, results and the default before-and-after video pairs are available without JavaScript. Enable JavaScript to switch scenes, policies and tasks, or to control both videos together.</p></noscript>
 </body>
 </html>
