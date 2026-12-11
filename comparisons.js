@@ -73,6 +73,7 @@
     updateClock(explicitTime) {
       const duration = Math.max(...this.videos.map((video) => this.duration(video)));
       const time = explicitTime ?? Math.max(...this.videos.map((video) => video.currentTime));
+      this.seek.disabled = this.videos.some((video) => video.readyState === 0);
       this.seek.max = String(duration || 1);
       this.seek.value = String(Math.min(time, duration));
       this.root.querySelector(".pair-time").textContent = `${clock(time)} / ${clock(duration)}`;
@@ -101,7 +102,7 @@
         video.addEventListener("canplay", success, {once: true});
         video.addEventListener("error", failure, {once: true});
         video.preload = "auto";
-        video.load();
+        if (video.readyState === 0) video.load();
       });
     }
 
@@ -140,6 +141,7 @@
     }
 
     pause() {
+      const wasActive = this.loading || this.videos.some((video) => !video.paused);
       if (this.loading) {
         this.generation += 1;
         this.loading = false;
@@ -148,6 +150,7 @@
       this.videos.forEach((video) => video.pause());
       this.playButton.textContent = this.videos.every((video) => video.ended) ? "Replay both" : "Play both";
       this.playButton.setAttribute("aria-pressed", "false");
+      if (wasActive) this.status.textContent = "Paused. Resume both clips or restart from the beginning.";
     }
 
     setPair(pair, prefix = "") {
@@ -178,7 +181,7 @@
   const policySelect = document.querySelector("#simulation-policy-select");
   const taskSelect = document.querySelector("#simulation-task-select");
 
-  fetch("assets/comparisons.json?v=video-pairs-20261211").then((response) => {
+  fetch("assets/comparisons.json?v=video-pairs-20261211-2").then((response) => {
     if (!response.ok) throw new Error("Comparison catalog unavailable");
     return response.json();
   }).then((catalog) => {
