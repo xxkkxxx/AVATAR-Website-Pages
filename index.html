@@ -12,9 +12,9 @@
   <link rel="canonical" href="https://xxkkxxx.github.io/AVATAR-Website-Pages/">
   <title>AVATAR · Adaptive Flow-Based Action Policies</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=ranked-groups-20261212">
-  <script src="app.js?v=ranked-groups-20261212" defer></script>
-  <script src="comparisons.js?v=ranked-groups-20261212" defer></script>
+  <link rel="stylesheet" href="style.css?v=piper-demos-only-20261212">
+  <script src="app.js?v=piper-demos-only-20261212" defer></script>
+  <script src="comparisons.js?v=piper-demos-only-20261212" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -58,7 +58,7 @@
 
     <section class="section wrap" id="overview">
       <div class="section-heading centered reveal"><p class="eyebrow">THE IDEA</p><h2>Not every step needs<br>the same computation.</h2></div>
-      <div class="abstract-copy reveal"><p>Dense iterative inference in flow-based action policies introduces substantial latency at each replanning cycle, posing a major challenge for responsive robotic manipulation. Prior acceleration methods mainly focus on denoising redundancy along integration time and remain limited in three aspects: dependence on task- or model-specific training data, limited explicit adaptation, and largely overlooked action-time redundancy.</p><p>AVATAR is a <strong>training-free adaptive caching framework</strong> that jointly exploits two time dimensions. Along integration time, it allocates denoising computation based on online action dynamics. Along action time, it uses fine-grained caching and latent alignment to reuse vector fields across neighboring and temporally overlapping action tokens. Experiments across three VLA/WAM policies show substantial action-generation acceleration while maintaining task success close to dense inference. A real-robot study with π<sub>0.5</sub> on an AgileX Piper arm additionally reports a 5.38× action-policy speedup and 66.7% task success, compared with 68.3% for dense inference.</p></div>
+      <div class="abstract-copy reveal"><p>Dense iterative inference in flow-based action policies introduces substantial latency at each replanning cycle, posing a major challenge for responsive robotic manipulation. Prior acceleration methods mainly focus on denoising redundancy along integration time and remain limited in three aspects: dependence on task- or model-specific training data, limited explicit adaptation, and largely overlooked action-time redundancy.</p><p>AVATAR is a <strong>training-free adaptive caching framework</strong> that jointly exploits two time dimensions. Along integration time, it allocates denoising computation based on online action dynamics. Along action time, it uses fine-grained caching and latent alignment to reuse vector fields across neighboring and temporally overlapping action tokens. Experiments across three VLA/WAM policies show substantial action-generation acceleration while maintaining task success close to dense inference. We also demonstrate AVATAR on Place Blocks on Plates using an AgileX Piper arm.</p></div>
       <figure class="paper-figure overview-lattice reveal"><button class="figure-button" data-figure="assets/figures/allocation.webp" aria-label="Enlarge the action-generation lattice figure"><img src="assets/figures/allocation.webp" alt="Dense inference evaluates the entire integration-time and action-time lattice. AVATAR concentrates fresh computation and reuses compatible vector fields." width="1294" height="549" loading="lazy"><span>View full figure</span></button><figcaption>One action-generation lattice. Two complementary sources of redundancy.</figcaption></figure>
     </section>
 
@@ -123,7 +123,6 @@
 </article>
 </div>
 <!-- REAL_COMPARISONS_END -->
-        <div class="robot-results reveal"><div><p class="eyebrow">PIPER TASK RESULTS</p><h3><span id="robot-speedup">5.38×</span> action-policy speedup.</h3><p>AVATAR achieves <strong id="robot-success">66.7%</strong> task success, compared with <strong>68.3%</strong> for dense inference.</p></div><div class="table-wrap" tabindex="0" role="region" aria-label="Real-robot task evaluation"><table><caption>Place Blocks on Plates · π0.5 · AgileX Piper</caption><thead><tr><th scope="col">Method</th><th scope="col">Speedup</th><th scope="col">Success (%)</th></tr></thead><tbody id="real-robot-body"><tr><th scope="row">Dense</th><td>1.00×</td><td>68.3</td></tr><tr><th scope="row">EfficientVLA</th><td>3.15×</td><td>51.7</td></tr><tr><th scope="row">BAC</th><td>4.24×</td><td>61.6</td></tr><tr class="ours-row"><th scope="row">AVATAR</th><td>5.38×</td><td>66.7</td></tr></tbody></table></div></div>
 
       </div>
     </section>

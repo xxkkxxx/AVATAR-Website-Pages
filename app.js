@@ -117,13 +117,6 @@ fetch("assets/results.json").then((response) => { if (!response.ok) throw new Er
   $("#results .ablation-details").hidden = true;
 });
 
-fetch("assets/real-robot.json").then((response) => { if (!response.ok) throw new Error("Real-robot results unavailable"); return response.json(); }).then((data) => {
-  $("#real-robot-body").innerHTML = data.results.map((row) => `<tr${row.id === "avatar" ? ' class="ours-row"' : ""}><th scope="row">${escapeHTML(row.label)}</th><td>${row.speedup.toFixed(2)}×</td><td>${row.success.toFixed(1)}</td></tr>`).join("");
-  const avatar = data.results.find((row) => row.id === "avatar");
-  $("#robot-speedup").textContent = `${avatar.speedup.toFixed(2)}×`;
-  $("#robot-success").textContent = `${avatar.success.toFixed(1)}%`;
-}).catch(() => { /* The manuscript-backed task table remains available in HTML. */ });
-
 const figureDialog = $("#figure-dialog");
 $$(".figure-button").forEach((button) => button.addEventListener("click", () => {
   $("#expanded-figure").src = button.dataset.figure;
