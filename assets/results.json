@@ -1,6 +1,7 @@
 {
   "source": "sec/4_experiments.tex",
   "latency_scope": "Action generation per planning cycle, including routing and cache management; conditioning and environment stepping excluded",
+  "e2e_latency_scope": "End-to-end inference including conditioning; speedup normalized to the matched dense end-to-end inference",
   "policies": [
     {
       "id": "pi05",
@@ -13,28 +14,32 @@
               "label": "Dense",
               "success": 79.7,
               "latency": 196.6,
-              "speedup": 1.0
+              "speedup": 1.0,
+              "e2e_speedup": 1.0
             },
             {
               "id": "efficientvla",
               "label": "EfficientVLA",
               "success": 71.2,
               "latency": 99.8,
-              "speedup": 1.97
+              "speedup": 1.97,
+              "e2e_speedup": 1.43
             },
             {
               "id": "bac",
               "label": "BAC",
               "success": 74.6,
               "latency": 76.9,
-              "speedup": 2.56
+              "speedup": 2.56,
+              "e2e_speedup": 1.51
             },
             {
               "id": "avatar",
               "label": "AVATAR",
               "success": 78.9,
               "latency": 37.5,
-              "speedup": 5.24
+              "speedup": 5.24,
+              "e2e_speedup": 2.06
             }
           ],
           "ablation": [
@@ -82,28 +87,32 @@
               "label": "Dense",
               "success": 97.1,
               "latency": 188.9,
-              "speedup": 1.0
+              "speedup": 1.0,
+              "e2e_speedup": 1.0
             },
             {
               "id": "efficientvla",
               "label": "EfficientVLA",
               "success": 96.4,
               "latency": 86.4,
-              "speedup": 2.19
+              "speedup": 2.19,
+              "e2e_speedup": 1.46
             },
             {
               "id": "bac",
               "label": "BAC",
               "success": 95.9,
               "latency": 72.1,
-              "speedup": 2.62
+              "speedup": 2.62,
+              "e2e_speedup": 1.57
             },
             {
               "id": "avatar",
               "label": "AVATAR",
               "success": 96.2,
               "latency": 33.3,
-              "speedup": 5.67
+              "speedup": 5.67,
+              "e2e_speedup": 2.17
             }
           ],
           "ablation": [
@@ -157,28 +166,32 @@
               "label": "Dense",
               "success": 91.4,
               "latency": 364.7,
-              "speedup": 1.0
+              "speedup": 1.0,
+              "e2e_speedup": 1.0
             },
             {
               "id": "efficientvla",
               "label": "EfficientVLA",
               "success": 87.8,
               "latency": 128.4,
-              "speedup": 2.84
+              "speedup": 2.84,
+              "e2e_speedup": 1.66
             },
             {
               "id": "bac",
               "label": "BAC",
               "success": 89.4,
               "latency": 117.9,
-              "speedup": 3.09
+              "speedup": 3.09,
+              "e2e_speedup": 1.81
             },
             {
               "id": "avatar",
               "label": "AVATAR",
               "success": 90.2,
               "latency": 65.8,
-              "speedup": 5.54
+              "speedup": 5.54,
+              "e2e_speedup": 2.18
             }
           ],
           "ablation": [
@@ -226,28 +239,32 @@
               "label": "Dense",
               "success": 97.2,
               "latency": 325.0,
-              "speedup": 1.0
+              "speedup": 1.0,
+              "e2e_speedup": 1.0
             },
             {
               "id": "efficientvla",
               "label": "EfficientVLA",
               "success": 96.3,
               "latency": 120.2,
-              "speedup": 2.7
+              "speedup": 2.7,
+              "e2e_speedup": 1.56
             },
             {
               "id": "bac",
               "label": "BAC",
               "success": 97.0,
               "latency": 113.7,
-              "speedup": 2.86
+              "speedup": 2.86,
+              "e2e_speedup": 1.64
             },
             {
               "id": "avatar",
               "label": "AVATAR",
               "success": 97.5,
               "latency": 57.7,
-              "speedup": 5.63
+              "speedup": 5.63,
+              "e2e_speedup": 2.09
             }
           ],
           "ablation": [
@@ -301,28 +318,32 @@
               "label": "Dense",
               "success": 92.1,
               "latency": 143.4,
-              "speedup": 1.0
+              "speedup": 1.0,
+              "e2e_speedup": 1.0
             },
             {
               "id": "efficientvla",
               "label": "EfficientVLA",
               "success": 87.5,
               "latency": 89.2,
-              "speedup": 1.61
+              "speedup": 1.61,
+              "e2e_speedup": 1.34
             },
             {
               "id": "bac",
               "label": "BAC",
               "success": 88.8,
               "latency": 62.5,
-              "speedup": 2.29
+              "speedup": 2.29,
+              "e2e_speedup": 1.55
             },
             {
               "id": "avatar",
               "label": "AVATAR",
               "success": 91.2,
               "latency": 29.0,
-              "speedup": 4.94
+              "speedup": 4.94,
+              "e2e_speedup": 2.07
             }
           ],
           "ablation": [
@@ -370,28 +391,32 @@
               "label": "Dense",
               "success": 97.6,
               "latency": 162.8,
-              "speedup": 1.0
+              "speedup": 1.0,
+              "e2e_speedup": 1.0
             },
             {
               "id": "efficientvla",
               "label": "EfficientVLA",
               "success": 97.0,
               "latency": 88.0,
-              "speedup": 1.85
+              "speedup": 1.85,
+              "e2e_speedup": 1.41
             },
             {
               "id": "bac",
               "label": "BAC",
               "success": 96.9,
               "latency": 66.4,
-              "speedup": 2.45
+              "speedup": 2.45,
+              "e2e_speedup": 1.59
             },
             {
               "id": "avatar",
               "label": "AVATAR",
               "success": 97.2,
               "latency": 33.0,
-              "speedup": 4.93
+              "speedup": 4.93,
+              "e2e_speedup": 2.05
             }
           ],
           "ablation": [
