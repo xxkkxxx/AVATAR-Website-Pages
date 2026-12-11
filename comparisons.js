@@ -178,7 +178,7 @@
   const policySelect = document.querySelector("#simulation-policy-select");
   const taskSelect = document.querySelector("#simulation-task-select");
 
-  fetch("assets/comparisons.json").then((response) => {
+  fetch("assets/comparisons.json?v=video-pairs-20261211").then((response) => {
     if (!response.ok) throw new Error("Comparison catalog unavailable");
     return response.json();
   }).then((catalog) => {
