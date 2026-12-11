@@ -79,20 +79,6 @@ reducedMotion.addEventListener("change", (event) => {
   }
 });
 
-$$(".clip-button").forEach((button) => button.addEventListener("click", () => {
-  const number = button.dataset.clip;
-  const key = number.padStart(2, "0");
-  const video = $("#demo-video");
-  const wasPlaying = !video.paused;
-  video.pause();
-  video.src = `assets/videos/rollout-${key}.mp4`;
-  video.poster = `assets/posters/rollout-${key}.webp`;
-  video.setAttribute("aria-label", `Real-robot demo ${number}`);
-  video.load();
-  if (wasPlaying) video.play().catch(() => {});
-  $("#demo-title").textContent = `Real-robot demo ${number}`;
-  $$(".clip-button").forEach((item) => { const active = item === button; item.classList.toggle("selected", active); item.setAttribute("aria-pressed", String(active)); });
-}));
 
 let results;
 let benchmark = "libero";
